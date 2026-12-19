@@ -1,0 +1,55 @@
+Levothyroxine, selenium and iodine supplementation for subclinical hypothyroidism and thyroid
+autoimmunity in pregnancy: a systematic review and network meta-analysis of randomised controlled
+trials.
+
+Source: topic NMA-057 of the novel_medical_nma_topics_300 candidate list.
+
+Question: in pregnant or preconception women selected for subclinical hypothyroidism, isolated
+hypothyroxinemia or euthyroid thyroid peroxidase antibody (TPOAb) positivity, how do levothyroxine,
+selenium, iodine and their combinations compare with placebo or no supplementation, and with each
+other, for preventing miscarriage and preterm birth?
+
+Primary outcome: miscarriage / pregnancy loss.
+Secondary outcomes: preterm birth (<37 weeks), live birth, gestational hypertension or
+pre-eclampsia, postpartum thyroid dysfunction, child neurodevelopment.
+
+Why this topic (competitor scan 2026-12-19, decision GO):
+- No network meta-analysis exists. Checked from four angles on PubMed (condition x pregnancy,
+  levothyroxine x pregnancy, thyroid x pregnancy loss/preterm, selenium x thyroid): 0 hits. The
+  three selenium NMAs that exist are in Hashimoto thyroiditis in non-pregnant adults.
+- 27 PROSPERO registrations and 6 PubMed reviews from the last 3 years overlap the condition, but
+  every one is a pairwise comparison and almost all are levothyroxine versus control only. One
+  (CRD42023452914) covers selenium alone. Nobody has compared the three supplementation strategies
+  in one analysis.
+- The clinical question is unsettled: TABLET and T4LIFE found no benefit of levothyroxine in TPOAb+
+  women, and 2026 reviews are still arguing over whom, if anyone, to treat.
+
+Known methodological limitation, to be stated in the protocol and the manuscript:
+- The network is a STAR. PubMed shows no head-to-head randomised comparison (levothyroxine vs
+  selenium vs iodine) in this population, so there are no closed loops and inconsistency cannot be
+  tested statistically. The analysis contributes a single coherent comparison and a ranking of
+  strategies, not loop-closing indirect evidence.
+- Trials per node (PubMed hit counts, to be confirmed at Stage 02): levothyroxine many
+  (TABLET, POSTAL, Casey, T4LIFE and others); selenium about 3 (SERENA 2019, Negro 2007,
+  Mao 2016); iodine few in this population; myo-inositol none, so it is not a node.
+- Baseline iodine status is the main effect modifier for the iodine node: most iodine trials enrol
+  iodine-deficient women with normal thyroid function, a population this review excludes.
+  Pre-specified subgroup and sensitivity analyses by baseline iodine status and by TPOAb status.
+
+Key trials (PMIDs verified on PubMed 2026-12-19):
+- Casey, NEJM 2017-03, PMID 28249134 — treatment of subclinical hypothyroidism or hypothyroxinemia
+  in pregnancy
+- POSTAL (Wang), JAMA 2017-12, PMID 29234808 — levothyroxine in TPOAb+ euthyroid women undergoing IVF
+- TABLET (Dhillon-Smith), NEJM 2019-04, PMID 30907987 — levothyroxine before conception in TPOAb+ women
+- SERENA, Endocrine 2019-12, PMID 31129812 — selenium in thyroid autoimmunity during pregnancy
+- T4LIFE, Lancet Diabetes Endocrinol 2022-05, PMID 35298917 — levothyroxine in TPOAb+ recurrent
+  pregnancy loss
+- Nazarpour, Arch Gynecol Obstet 2024-03, PMID 36814028 — levothyroxine and child neurodevelopment
+
+Analysis type: nma_candidate (4 or more interventions plus a common comparator). To be confirmed
+after screening, per the Stage 03b gate.
+
+Open decisions for the user (not yet set):
+- Publication date range and language limits for the search
+- Whether to keep iodine as a separate node or restrict the review to levothyroxine and selenium
+- Whether to include quasi-randomised trials

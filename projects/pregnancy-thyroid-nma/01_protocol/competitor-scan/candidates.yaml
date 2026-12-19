@@ -1,0 +1,105 @@
+# Competitor scan candidate: NMA-057 from the novel_medical_nma_topics_300 list.
+# Key-trial PMIDs, journals and dates checked on PubMed on 2026-12-19.
+#
+# Pre-scan manual check (2026-12-19), to catch NMAs whose titles name no intervention
+# (the title-level matching missed one that way on NMA-054):
+#   condition x pregnancy x NMA terms            -> 0 hits
+#   levothyroxine x pregnancy x NMA terms        -> 0 hits
+#   thyroid x pregnancy loss/preterm x NMA terms -> 0 hits
+#   selenium x thyroid x NMA terms               -> 3 hits, all Hashimoto thyroiditis (non-pregnant)
+
+scan:
+  registry_years: 3
+  review_years: 3
+  positive_control: CRD420251083802
+
+candidates:
+  - id: nma057-pregnancy-thyroid
+    title: "Levothyroxine, selenium, and iodine supplementation for subclinical hypothyroidism and thyroid autoimmunity in pregnancy: a network meta-analysis"
+    review_question: "In pregnant or preconception women with subclinical hypothyroidism or euthyroid thyroid peroxidase antibody positivity, how do levothyroxine, selenium, iodine and their combinations compare with placebo or no supplementation for preventing miscarriage and preterm birth?"
+    analysis: nma
+    pico:
+      condition: ["subclinical hypothyroidism", "thyroid autoimmunity", "autoimmune thyroid disease",
+                  "thyroid peroxidase antibody", "thyroid peroxidase antibodies", "TPO antibody",
+                  "TPO antibodies", "TPOAb", "anti-TPO", "hypothyroxinemia", "thyroid dysfunction",
+                  "maternal thyroid", "euthyroid"]
+      population: ["pregnant or preconception women with subclinical hypothyroidism or euthyroid TPOAb positivity"]
+      setting: ["pregnancy", "pregnant", "pregnancies", "gestation", "gestational", "maternal",
+                "preconception", "before conception", "periconception", "antenatal", "obstetric",
+                "miscarriage", "pregnancy loss", "recurrent miscarriage", "preterm birth", "live birth"]
+      intervention: ["levothyroxine", "thyroxine", "L-thyroxine", "LT4", "thyroid hormone",
+                     "selenium", "selenomethionine", "sodium selenite", "iodine", "potassium iodide",
+                     "iodine supplementation", "myo-inositol", "supplementation", "supplement",
+                     "supplements", "treatment", "therapy"]
+      comparator: ["placebo", "no supplementation", "no treatment", "watchful waiting"]
+      outcomes: ["miscarriage", "pregnancy loss", "preterm birth", "live birth",
+                 "gestational hypertension", "postpartum thyroiditis", "child neurodevelopment"]
+      exclude_terms: ["overt hypothyroidism", "hyperthyroidism", "Graves", "thyrotoxicosis",
+                      "thyroid cancer", "thyroid nodule", "Hashimoto", "non-pregnant",
+                      "postpartum depression", "prevalence", "screening threshold", "cost-effectiveness"]
+    key_trials:
+      - {name: "Casey (NEJM, subclinical hypothyroidism / hypothyroxinemia in pregnancy)", pmid: "28249134", date: "2017-03"}
+      - {name: "POSTAL (Wang, JAMA, levothyroxine in TPOAb+ women undergoing IVF)", pmid: "29234808", date: "2017-12"}
+      - {name: "TABLET (Dhillon-Smith, NEJM, levothyroxine before conception in TPOAb+ women)", pmid: "30907987", date: "2019-04"}
+      - {name: "SERENA (selenium in thyroid autoimmunity during pregnancy)", pmid: "31129812", date: "2019-12"}
+      - {name: "T4LIFE (Lancet Diabetes Endocrinol, levothyroxine in TPOAb+ recurrent pregnancy loss)", pmid: "35298917", date: "2022-05"}
+      - {name: "Nazarpour (levothyroxine and child neurodevelopment in subclinical hypothyroidism)", pmid: "36814028", date: "2024-03"}
+    # Gates assessed 2026-12-19 after reading all 32 flagged titles and counting trials per node.
+    assessments:
+      # Connected through the common placebo / no-supplementation node. NOTE: the network is a
+      # STAR — PubMed shows no head-to-head RCT (levothyroxine vs selenium vs iodine) in this
+      # population, so there are no closed loops and no inconsistency test is possible. Declared
+      # connected, with the star shape stated as a limitation in the protocol and manuscript.
+      connected_rct_network: true
+      # Defensible only with the eligibility restriction below: trials must enrol pregnant or
+      # preconception women selected for subclinical hypothyroidism, hypothyroxinemia or TPOAb
+      # positivity. Baseline iodine status is the main effect modifier for the iodine node
+      # (most iodine RCTs enrol iodine-deficient women with normal thyroid function, which this
+      # review excludes); pre-specified subgroup and sensitivity analyses by baseline iodine
+      # status and by TPOAb status.
+      transitivity: true
+      # No network meta-analysis exists (checked 2026-12-19 from four angles: condition x pregnancy,
+      # levothyroxine x pregnancy, thyroid x pregnancy loss/preterm, selenium x thyroid — 0 hits;
+      # the 3 selenium NMAs found are Hashimoto thyroiditis in non-pregnant adults). All 27 PROSPERO
+      # records and all 6 recent PubMed reviews are pairwise and almost all levothyroxine-only.
+      substantive_novelty: true
+    # Every flagged record was read at title level on 2026-12-19. None is a network meta-analysis
+    # and none compares levothyroxine, selenium and iodine against each other.
+    adjudications:
+      # Not intervention reviews (exposure, prognosis or association questions)
+      CRD420261571511: {verdict: different, note: "urinary phthalate exposure vs maternal thyroid hormone levels; not an intervention review"}
+      CRD420261561624: {verdict: different, note: "neonatal hypothyroxinaemia and retinopathy of prematurity; prognostic association"}
+      CRD420261290024: {verdict: different, note: "maternal thyroid dysfunction and offspring autism; association, not a treatment comparison"}
+      CRD42022336145: {verdict: different, note: "maternal iodine status vs postpartum thyroid dysfunction; exposure association, not supplementation RCTs"}
+      # Levothyroxine-only pairwise reviews (no network comparison)
+      CRD420261332260: {verdict: different, note: "umbrella review with updated pairwise meta-analysis, levothyroxine only"}
+      CRD420251105434: {verdict: different, note: "adverse effects of maternal levothyroxine; safety SR, levothyroxine only"}
+      CRD420251016450: {verdict: different, note: "levothyroxine for subclinical hypothyroidism, offspring outcomes; pairwise"}
+      CRD420251003940: {verdict: different, note: "levothyroxine in TPOAb-negative subclinical hypothyroidism; pairwise, population this review excludes"}
+      CRD42023434011: {verdict: different, note: "levothyroxine in recurrent pregnancy loss with SCH/TPOAb+; pairwise"}
+      CRD42023410433: {verdict: different, note: "levothyroxine in TPOAb-positive euthyroid women during pregnancy; pairwise"}
+      CRD42023410414: {verdict: different, note: "levothyroxine in TPOAb-positive euthyroid women before conception; pairwise"}
+      CRD42023399795: {verdict: different, note: "levothyroxine for SCH and adverse pregnancy outcomes; pairwise"}
+      CRD42023395160: {verdict: different, note: "levothyroxine for SCH in pregnancy, SR/MA of RCTs; pairwise"}
+      CRD42022346745: {verdict: different, note: "levothyroxine in euthyroid thyroid autoimmunity, SR/MA/TSA; pairwise"}
+      CRD42022336661: {verdict: different, note: "levothyroxine in thyroid autoimmunity by fertility status; pairwise"}
+      CRD42022321937: {verdict: different, note: "clinical benefits of levothyroxine in SCH pregnancy; pairwise"}
+      CRD42022313429: {verdict: different, note: "LT4 and gestational hypertension/pre-eclampsia; pairwise, one outcome"}
+      CRD42022296723: {verdict: different, note: "updated SR/MA of levothyroxine in SCH pregnancy; pairwise"}
+      CRD42020168962: {verdict: different, note: "levothyroxine in SCH under new diagnostic criteria; pairwise, completed"}
+      CRD42020162625: {verdict: different, note: "individual participant data meta-analysis of levothyroxine for miscarriage; IPD pairwise, no other interventions"}
+      CRD42019141555: {verdict: different, note: "levothyroxine in euthyroid thyroid autoimmunity; pairwise"}
+      CRD42019132976: {verdict: different, note: "levothyroxine in thyroid autoimmunity, SR/MA/TSA; pairwise"}
+      CRD42019134798: {verdict: different, note: "levothyroxine in thyroid autoimmunity undergoing IVF/ICSI; pairwise"}
+      CRD42018089578: {verdict: different, note: "levothyroxine in SCH pregnancy, SR/MA of RCTs; pairwise"}
+      CRD42018089670: {verdict: different, note: "levothyroxine in euthyroid thyroid autoimmunity; pairwise"}
+      CRD42017079808: {verdict: different, note: "levothyroxine in SCH pregnancy, obstetric and neonatal outcomes; pairwise"}
+      # Selenium: same intervention, but a two-arm comparison only
+      CRD42023452914: {verdict: different, note: "selenium vs control in TPOAb+ pregnant women; pairwise meta-analysis, selenium node only, no network"}
+      # Published pairwise reviews
+      PMID:41341943: {verdict: different, note: "levothyroxine in euthyroid TPOAb+ pregnant women; pairwise SR/MA"}
+      PMID:40708901: {verdict: different, note: "levothyroxine for SCH in pregnancy, offspring outcomes; pairwise MA"}
+      PMID:39976090: {verdict: different, note: "levothyroxine and gestational hypertension/pre-eclampsia; pairwise SR/MA"}
+      PMID:39535822: {verdict: different, note: "correction notice to PMID 38368537, not a separate review"}
+      PMID:38676741: {verdict: different, note: "updated pairwise SR/MA of levothyroxine for SCH in pregnancy"}
+      PMID:38368537: {verdict: different, note: "levothyroxine and fertility/pregnancy outcomes in SCH; pairwise SR/MA"}

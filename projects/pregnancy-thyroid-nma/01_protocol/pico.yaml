@@ -1,0 +1,169 @@
+population:
+  description: >-
+    Pregnant or preconception women selected for subclinical hypothyroidism, isolated
+    hypothyroxinemia, or euthyroid thyroid peroxidase antibody (TPOAb) positivity. Women
+    recruited while trying to conceive are eligible when the trial follows them into pregnancy.
+  age_range: "Adults of reproductive age (>=18 years); trials enrolling adolescents are eligible if reported separately or if the mean age is adult"
+  condition: "Subclinical hypothyroidism, isolated hypothyroxinemia, or euthyroid thyroid autoimmunity (TPOAb positivity) in pregnancy or before conception"
+intervention:
+  description: >-
+    Levothyroxine; selenium (selenomethionine or sodium selenite); iodine (potassium iodide or
+    iodine supplement); levothyroxine plus selenium. Any dose or starting time, as long as the
+    trial assigns the supplement before or during pregnancy.
+comparison:
+  description: "Placebo, no supplementation, usual antenatal care, or another of the interventions above"
+outcomes:
+  primary:
+    - name: "Miscarriage or pregnancy loss"
+      type: "dichotomous"
+      unit: "events / women randomised (risk ratio)"
+  secondary:
+    - name: "Preterm birth (<37 completed weeks)"
+      type: "dichotomous"
+      unit: "events / women randomised (risk ratio)"
+    - name: "Live birth"
+      type: "dichotomous"
+      unit: "events / women randomised (risk ratio)"
+    - name: "Gestational hypertension or pre-eclampsia"
+      type: "dichotomous"
+      unit: "events / women randomised (risk ratio)"
+    - name: "Postpartum thyroid dysfunction within 12 months of delivery"
+      type: "dichotomous"
+      unit: "events / women followed (risk ratio)"
+    - name: "Child neurodevelopment (IQ or developmental score, assessment closest to age 3 years)"
+      type: "continuous"
+      unit: "points (mean difference), age at assessment reported"
+setting:
+  timeframe: "No publication date limit. Decided 2026-12-19: early trials (Negro 2006 onward) carry most of the selenium and levothyroxine evidence, and excluding them would thin the network."
+  geography: "No geographic restriction. Baseline iodine status of the enrolling region is recorded for every trial and used as a pre-specified effect modifier."
+study_types:
+  include:
+    - "Randomised controlled trials (individual or cluster randomised, parallel group)"
+  exclude:
+    - "Quasi-randomised trials (allocation by date of birth, record number, alternation) - excluded from the main analysis; counted at screening and discussed as a sensitivity consideration"
+    - "Non-randomised comparative studies and observational cohorts"
+    - "Single-arm studies"
+    - "Trials enrolling women with overt hypothyroidism, hyperthyroidism or Graves disease without a separately reported eligible subgroup"
+    - "Iodine supplementation trials enrolling iodine-deficient women unselected for thyroid dysfunction or TPOAb status"
+analysis_type:
+  preliminary: "nma_candidate"
+  confirmed: ""
+  confirmation_stage: "03_screening"
+  rationale: >-
+    Four interventions (levothyroxine, selenium, iodine, levothyroxine plus selenium) plus a common
+    placebo / no-supplementation comparator. Confirmation is required because the iodine node may
+    not survive eligibility screening: PubMed shows few iodine trials selected for subclinical
+    hypothyroidism or TPOAb positivity. If the iodine node holds 0-1 trials after screening it is
+    dropped at the Stage 03b gate and the review becomes levothyroxine versus selenium.
+  single_arm_proportion: "0% expected (single-arm designs are excluded)"
+  transitivity_plausible: "uncertain"
+  network_connected: "yes"
+# --- Prospective protocol registration (complete BEFORE Stage 02 search) ---
+registration:
+  status: "pending"
+  registry: "PROSPERO"
+  id: ""
+  date: ""
+# --- Estimand ---
+estimand:
+  target_population: >-
+    Trial populations: pregnant and preconception women selected for subclinical hypothyroidism,
+    isolated hypothyroxinemia or euthyroid TPOAb positivity, as enrolled in the included trials.
+  summary_measure: "Risk ratio (marginal) for dichotomous outcomes; mean difference for child neurodevelopment"
+  intercurrent_events: >-
+    Treatment policy. Women are analysed in the group they were randomised to regardless of
+    adherence, dose change or later initiation of thyroid hormone, which reflects the clinical
+    decision of whether to start supplementation.
+  scale_of_interpretation: >-
+    Relative effect as the primary scale, with absolute risk per 1,000 pregnancies alongside it.
+    Baseline risk source: the pooled event rate in the placebo / no-supplementation arms of the
+    included trials, reported separately for TPOAb-positive euthyroid women and for women with
+    subclinical hypothyroidism.
+  mid:
+    value: "none"
+    source: ""
+    mid_reason: >-
+      No published minimal important difference exists for miscarriage or preterm birth in this
+      population, and none of the key trials (TABLET, T4LIFE, POSTAL, Casey) states one. Rather
+      than invent a threshold, certainty and conclusions are framed on the absolute scale (risk
+      per 1,000 pregnancies) using Core GRADE. OPEN ITEM: a clinician-set or guideline-panel
+      anchor should replace this before Stage 06; see decision-log.md.
+  pre_specified_effect_modifiers:
+    - "Baseline iodine status of the enrolling region (sufficient / mild-to-moderate deficiency)"
+    - "TPOAb status (positive vs negative or unselected)"
+    - "Baseline TSH stratum (e.g. 2.5-4.0 vs >4.0 mIU/L)"
+    - "Timing of first dose (preconception vs during pregnancy)"
+    - "Conception route (spontaneous vs assisted reproduction)"
+# --- Methods contract ---
+analysis_plan:
+  reference: "Placebo or no supplementation"
+  outcomes:
+    - name: "Miscarriage or pregnancy loss"
+      measure: "RR"
+      mid: "none"
+      mid_source: ""
+      mid_reason: "See estimand.mid.mid_reason - no published anchor; absolute risk per 1,000 used instead"
+    - name: "Preterm birth (<37 weeks)"
+      measure: "RR"
+      mid: "none"
+      mid_source: ""
+      mid_reason: "See estimand.mid.mid_reason"
+    - name: "Live birth"
+      measure: "RR"
+      mid: "none"
+      mid_source: ""
+      mid_reason: "See estimand.mid.mid_reason"
+    - name: "Gestational hypertension or pre-eclampsia"
+      measure: "RR"
+      mid: "none"
+      mid_source: ""
+      mid_reason: "See estimand.mid.mid_reason"
+    - name: "Postpartum thyroid dysfunction within 12 months"
+      measure: "RR"
+      mid: "none"
+      mid_source: ""
+      mid_reason: "See estimand.mid.mid_reason"
+    - name: "Child neurodevelopment (closest to age 3 years)"
+      measure: "MD"
+      mid: "none"
+      mid_source: ""
+      mid_reason: "Scales differ between trials (Bayley, WPPSI, ASQ); no common anchor. Reported per scale, age stated."
+  timepoints:
+    applicable: false
+    windows: []
+    rule: closest
+    sensitivity_rules: []
+    reason: >-
+      The primary outcome and most secondary outcomes are single events per pregnancy
+      (miscarriage, preterm birth, live birth, pre-eclampsia), so there is no repeated-assessment
+      window to select from. The two outcomes with repeated assessment carry their own explicit
+      rules: postpartum thyroid dysfunction is taken within 12 months of delivery, and child
+      neurodevelopment at the assessment closest to age 3 years with the age reported.
+  harms_outcomes:
+    - "Maternal iatrogenic hyperthyroidism or suppressed TSH"
+    - "Any serious adverse event reported by the trial"
+    - "Withdrawal due to adverse events"
+  restrictions:
+    - "assisted_reproduction_only"
+    - "recurrent_pregnancy_loss_only"
+    - "tpoab_negative_only"
+    - "iodine_deficient_region"
+  software: "R: netmeta (frequentist NMA), gemtc + JAGS (Bayesian NMA), meta/metafor (pairwise), nmakit (figures)"
+# --- Evidence-certainty framework ---
+certainty:
+  framework: "CINeMA (NMA)"
+  nma_conclusions: "minimally contextualised"
+  rob_tool: "RoB 2"
+  rob_me: true
+# --- Known structural limitation, carried into the manuscript ---
+network_shape:
+  geometry: "star"
+  head_to_head_trials_expected: "none"
+  note: >-
+    PubMed shows no randomised head-to-head comparison of levothyroxine, selenium and iodine in
+    this population (checked 2026-12-19). The network is therefore expected to be a star centred
+    on placebo / no supplementation: there are no closed loops, so statistical inconsistency
+    cannot be tested and node-splitting is not possible. The review contributes one coherent
+    comparison and a ranking of supplementation strategies, not loop-closing indirect evidence.
+    This is stated in the Methods and Limitations, and the absence of loops is reported as a
+    downgrade consideration for indirectness and incoherence in CINeMA.

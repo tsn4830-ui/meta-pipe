@@ -1,0 +1,38 @@
+# Competitor scan candidate: NMA-054 from the novel_medical_nma_topics_300 list.
+# Key trial dates and PMIDs checked on PubMed on 2026-12-19.
+
+scan:
+  registry_years: 3
+  review_years: 3
+  positive_control: CRD420251083802
+
+candidates:
+  - id: nma054-t1d-betacell
+    title: "Disease-modifying immunotherapies and verapamil for preserving beta-cell function in new-onset type 1 diabetes: a network meta-analysis"
+    review_question: "In people with newly diagnosed stage 3 type 1 diabetes, how do teplizumab, baricitinib, low-dose ATG, golimumab, abatacept, verapamil and other disease-modifying agents compare with placebo and with each other for preserving stimulated C-peptide at 12 months?"
+    analysis: nma
+    pico:
+      condition: ["type 1 diabetes", "type 1 diabetes mellitus", "T1D", "T1DM", "autoimmune diabetes"]
+      population: ["children, adolescents and adults with newly diagnosed (stage 3) type 1 diabetes"]
+      setting: ["new-onset", "new onset", "newly diagnosed", "recent-onset", "recent onset", "recently diagnosed",
+                "stage 3", "beta-cell", "beta cell", "β-cell", "C-peptide", "preservation", "preserving",
+                "disease-modifying", "disease modifying"]
+      intervention: ["teplizumab", "baricitinib", "antithymocyte globulin", "anti-thymocyte globulin", "ATG",
+                     "golimumab", "abatacept", "verapamil", "rituximab", "alefacept", "ustekinumab", "otelixizumab",
+                     "anti-CD3", "JAK inhibitor", "JAK inhibitors", "TNF inhibitor", "calcium channel blocker",
+                     "immunotherapy", "immunotherapies", "immunomodulatory", "immunomodulation",
+                     "immunosuppressive", "immune interventions", "disease-modifying therapies"]
+      comparator: ["placebo", "standard insulin therapy"]
+      outcomes: ["stimulated C-peptide AUC", "HbA1c", "insulin dose", "serious infection"]
+      exclude_terms: ["stage 2", "presymptomatic", "at-risk relatives", "prevention of type 1 diabetes",
+                      "delay onset", "islet transplantation", "islet transplant", "type 2 diabetes"]
+    key_trials:
+      - {name: "Abatacept (Orban, Lancet)", pmid: "21719096", date: "2011-07"}
+      - {name: "Verapamil adults (Ovalle, Nat Med)", pmid: "29988125", date: "2018-08"}
+      - {name: "T1GER golimumab (NEJM)", pmid: "33207093", date: "2020-11"}
+      - {name: "CLVer verapamil (JAMA)", pmid: "36826844", date: "2023-03"}
+      - {name: "PROTECT teplizumab (NEJM)", pmid: "37861217", date: "2023-12"}
+      - {name: "BANDIT baricitinib (NEJM)", pmid: "38055252", date: "2023-12"}
+      - {name: "MELD-ATG low-dose ATG (Lancet)", pmid: "40976248", date: "2025-09"}
+    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null}
+    adjudications: {}
