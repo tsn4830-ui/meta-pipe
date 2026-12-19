@@ -36,8 +36,12 @@ content outside MEDLINE. Two rules keep it useful rather than noisy:
 
 **Not yet runnable.** The pipeline uses Europe PMC only for full-text retrieval (Stage 04). There is
 no `europepmc_fetch.py`, and `search_audit.py` does not list `europepmc` among its audited sources,
-so a result file would fail the Stage 02 audit. Both need adding before this search can count, and
-the host `www.ebi.ac.uk` is not yet allowed in the cloud environment.
+so a result file would fail the Stage 02 audit. Both need adding before this search can count.
+
+The hosts `www.ebi.ac.uk` (API) and `europepmc.org` (website) were allowed in the cloud environment
+on 2026-12-19. A connectivity probe that day, using a shortened title/abstract query, returned 561
+hits; of the first 100, 90 were MEDLINE records, 9 preprints and 1 PMC-only record. This is a
+scoping count, declared as such in field 5 of the PROSPERO draft, not the search.
 
 ## Sources beyond the databases
 

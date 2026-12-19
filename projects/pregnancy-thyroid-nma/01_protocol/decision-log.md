@@ -86,8 +86,16 @@ PROSPERO draft. It overlaps PubMed completely for indexed articles, so its contr
 preprints and non-MEDLINE content; the query is restricted to title and abstract because Europe
 PMC searches full text by default. **The pipeline cannot run this search yet**: there is no
 `europepmc_fetch.py` and `search_audit.py` has no `europepmc` source, so both must be added (a
-framework change, not a project change) before Stage 02. The host `www.ebi.ac.uk` also needs
-allowing.
+framework change, not a project change) before Stage 02.
+
+Later the same day the user asked whether the Europe PMC website was down, and approved allowing
+`europepmc.org` and `www.ebi.ac.uk` in the cloud environment. Probe at 14:21 UTC: the REST API
+answered 10 of 10 identical minimal queries, in 0.45 to 5.2 seconds (median 1.5 s; a PubMed
+E-utilities control took 0.18 s), so the service was up but slow and uneven. The website itself
+returned a Cloudflare challenge page to automated requests, so its pages and sign-in could not be
+observed from here. A shortened title/abstract query returned 561 hits. Because that query touched
+Europe PMC before registration, field 5 of the PROSPERO draft now names Europe PMC among the
+scoping searches; no records were screened.
 
 ## 2026-12-19 — PROSPERO registration decisions (user)
 
