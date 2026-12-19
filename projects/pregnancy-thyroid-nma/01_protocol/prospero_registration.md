@@ -2,7 +2,9 @@
 
 Project: pregnancy-thyroid-nma · 草擬 2026-12-19
 
-**怎麼用這份文件**：內文全部是英文，可直接貼進 PROSPERO 的對應欄位。標著 `〔待填〕` 的是只有你能提供的資料（姓名、聯絡方式、單位、日期、團隊成員、利益衝突）。送出前請再讀一次第 3、5、15 節，那幾節牽涉到「前瞻性註冊」的誠實聲明。
+**怎麼用這份文件**：內文全部是英文，可直接貼進 PROSPERO 的對應欄位。標著 `〔待填〕` 的是還需要你決定的內容。送出前請再讀一次第 3、5、15 節，那幾節牽涉到「前瞻性註冊」的誠實聲明。
+
+**個人資料不寫進這份檔案**：這個 repo 是公開的。姓名、電子郵件、通訊地址、服務單位、團隊成員姓名（第 6 至 10 欄）與國家（第 31 欄）標為 `〔表單直填〕`，請直接在 PROSPERO 網頁表單輸入，不要存進 git。
 
 PROSPERO 僅接受尚未開始篩選的回顧。本專案目前只做過範圍性搜尋（競爭者掃描與試驗計數），**尚未開始正式篩選**，因此仍符合前瞻性註冊資格。第 5 節已照實填寫。
 
@@ -16,15 +18,18 @@ trials
 
 ## 2. Original language title
 
-〔待填：若同時以中文登載，填中文標題；否則留空〕
+Leave blank. The review is conducted and reported in English only.
 
 ## 3. Anticipated or actual start date
 
-〔待填：填實際開始日。範圍性搜尋與競爭者掃描於 2026-12-19 進行；正式檢索尚未執行〕
+19 December 2026 (actual)
+
+> 這是範圍性搜尋與協定撰寫開始的日期，與第 5 欄「Preliminary searches: Yes」一致。
+> 填較早的實際日期，而不是之後正式檢索的日期，是較保守、不會被質疑回溯註冊的寫法。
 
 ## 4. Anticipated completion date
 
-〔待填：建議自檢索起算 6 至 9 個月〕
+31 December 2027
 
 ## 5. Stage of review at time of registration
 
@@ -39,35 +44,48 @@ trials
 
 ## 6. Named contact
 
-〔待填：姓名〕
+〔表單直填：姓名〕
 
 ## 7. Named contact email
 
-〔待填：電子郵件〕
+〔表單直填：電子郵件〕
 
 ## 8. Named contact address
 
-〔待填：通訊地址〕
+〔表單直填：通訊地址〕
 
 ## 9. Named contact affiliation / organisational affiliation
 
-〔待填：服務單位〕
+〔表單直填：服務單位〕
 
 ## 10. Review team members and their organisational affiliations
 
-〔待填。此回顧為 strict 模式，要求雙人獨立篩選與資料萃取，請列出至少兩名審查者；若由 AI 輔助完成篩選，須在第 24 節與投稿時揭露〕
+〔表單直填：每位成員的姓名與服務單位〕
+
+第二位審查者為人類共同作者（2026-12-19 決定）。表單上請依下列角色列出成員：
+
+- **Reviewer 1**（named contact，guarantor）：protocol, searches, independent screening,
+  independent data extraction and risk-of-bias assessment, analysis, drafting of the manuscript.
+- **Reviewer 2**：independent screening, independent data extraction and risk-of-bias assessment,
+  critical revision of the manuscript.
+- **Reviewer 3**（若有）：arbitration of disagreements that Reviewers 1 and 2 cannot resolve.
+
+> 第 25 欄寫了「未能解決的分歧交第三位審查者」。若團隊只有兩個人，請把第 25 欄那一句換成
+> 文末附的兩人版本，否則註冊內容會承諾一個不存在的角色。
 
 ## 11. Funding sources/sponsors
 
-〔待填，若無請填 None〕
+None.
 
 ## 12. Conflicts of interest
 
-〔待填，若無請填 None declared〕
+None declared.
 
 ## 13. Collaborators
 
-〔待填，若無請填 None〕
+None.
+
+> 預設值，請確認。這一欄指的是團隊成員以外、有參與但不列為作者的個人或機構。
 
 ## 14. Review question
 
@@ -86,7 +104,13 @@ other, for preventing miscarriage and other adverse pregnancy outcomes?
 (ICTRP), which indexes the Iranian (IRCT) and Chinese (ChiCTR) registries relevant to this topic.
 
 **Other sources**: backward and forward citation chasing of the key randomised trials and of
-previously registered pairwise systematic reviews on this condition.
+previously registered pairwise systematic reviews on this condition; reference lists of included
+studies. An LLM-based clinical evidence tool (OpenEvidence) is consulted as a supplementary means
+of identifying trials that the database searches may have missed. It is not treated as a database
+search: every citation it returns is verified against the PubMed record before it enters the
+review, records identified this way are reported separately under "identification of studies via
+other methods" in the PRISMA 2020 flow diagram, and the date consulted, the questions asked and the
+number of additional eligible records are reported.
 
 **Date limits**: none. Early trials carry a substantial share of the selenium and levothyroxine
 evidence, and a date restriction would reduce the connectivity of the network.
@@ -239,7 +263,28 @@ events and denominators for every outcome; and risk-of-bias items. Every extract
 recorded with its location in the source document. Trial authors are contacted where outcome data
 are missing or reported only in a figure.
 
-〔待填：若篩選或萃取以 AI 輔助，須在此敘明輔助範圍，以及人工查核的方式〕
+All eligibility decisions and all extracted data are the responsibility of two human reviewers
+working independently; inter-reviewer agreement is calculated between the two human reviewers only.
+A large language model-based assistant, used through the open-source meta-pipe workflow, supports
+the review: it runs and logs the database searches, de-duplicates records, and may be used to
+pre-populate extraction forms and to flag records for the reviewers' attention. Any AI-generated
+suggestion is treated as unverified until both human reviewers have checked it against the source
+document, and AI output is never counted as a reviewer's decision. A second LLM-based tool
+(OpenEvidence) is consulted only as a supplementary means of identifying trials; every citation it
+returns is verified in PubMed before use (see field 15). Each use of an AI tool is logged with the
+tool, model and version, and will be reported in the manuscript following the RAISE
+recommendations. This protocol was drafted with AI assistance and reviewed and approved by the
+review team.
+
+> 上面這一段是 AI 使用聲明的草稿，**請逐句確認**：它描述的是你們實際會怎麼做。
+> 不打算讓 AI 預填萃取表的話，把 "and may be used to pre-populate…attention" 那半句刪掉。
+> 工具與模型名稱沒有寫死在這裡，送件時由 `ai_disclosure.py` 依使用紀錄產生。
+
+**若團隊只有兩個人**，把本欄第一段的
+"with disagreements resolved by discussion and, if unresolved, by a third reviewer"
+換成：
+"with disagreements resolved by discussion until consensus is reached; the reasons for each
+resolved disagreement are recorded".
 
 ## 26. Risk of bias (quality) assessment
 
@@ -315,7 +360,7 @@ English
 
 ## 31. Country
 
-〔待填〕
+〔表單直填：在 PROSPERO 的下拉選單選擇〕
 
 ## 32. Other registration details
 
@@ -326,7 +371,13 @@ meta-analysis comparing these interventions was found.
 
 ## 33. Dissemination plans
 
-〔待填：預計投稿的期刊或會議〕
+The review will be submitted to a peer-reviewed journal in endocrinology or obstetrics and reported
+according to the PRISMA 2020 statement and its extension for network meta-analyses. Results may also
+be presented at a scientific meeting. The full search strategies, the extracted data set and the
+analysis code will be made publicly available on publication.
+
+> 預設寫法，請確認。PROSPERO 不要求指名期刊。最後一句是公開資料與程式碼的承諾，
+> 若不打算公開請刪掉。
 
 ## 34. Keywords
 
@@ -339,13 +390,17 @@ None.
 
 ## 36. Current review status
 
-Review not yet started
+Ongoing
+
+> 第 3 欄填了實際開始日、第 5 欄勾了 Preliminary searches，所以這裡選進行中，三欄才一致。
+> 表單上的選項文字可能是 "planned or ongoing"，選那一個即可。
 
 ---
 
 ## 送出前檢查
 
 - [ ] 填完所有 `〔待填〕` 欄位
+- [ ] 所有 `〔表單直填〕` 欄位（第 6 至 10 欄的個人資料、第 31 欄國家）已直接在 PROSPERO 表單輸入
 - [ ] 第 5 節的範圍性搜尋聲明屬實，且尚未開始正式篩選
 - [ ] 第 10 節列出至少兩名獨立審查者（strict 模式要求雙人篩選）
 - [ ] 若使用 AI 輔助，已在第 25 節敘明

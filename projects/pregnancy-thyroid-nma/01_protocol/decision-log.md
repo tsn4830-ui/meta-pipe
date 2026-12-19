@@ -79,6 +79,19 @@ pairwise review. The user chose NMA-057.
 | Analysis type (preliminary) | `nma_candidate` | Four interventions plus a common comparator; confirmation required at Stage 03b because the iodine node may not survive. |
 | OpenEvidence as a source | **Supplementary only** | The user asked to use OpenEvidence to find articles. Accepted as a supplementary source feeding the PRISMA 2020 "other methods" arm, not as a database search: it is an LLM tool, so its output is not a reproducible record set (no query string, no named database, no stated record count another reviewer can re-run). It does not count towards the PubMed + Scopus minimum. Every citation it returns must be verified in PubMed by PMID or DOI before entering the library, because LLM tools can fabricate or mis-attribute references; the trial is cited, never OpenEvidence. Its use, date consulted and the number of additional eligible records it contributed go in the Methods, and the RAISE entry must be added to `00_overview/ai_use_log.jsonl` by hand because it runs outside this repository. Rules written into `search-plan.md` (section "Sources beyond the databases"). Expected yield here is low — the gaps are older and non-English trials, OpenEvidence's weakest ground. |
 
+## 2026-12-19 — PROSPERO registration decisions (user)
+
+| Field | Decision | Note |
+|---|---|---|
+| 3. Start date | 19 December 2026 (actual) | The date scoping and protocol work began; consistent with field 5. The earlier, actual date is the conservative choice for a prospective registration. |
+| 4. Completion date | 31 December 2027 | User's choice (about 12 months). |
+| 10. Second reviewer | **Human co-author** | User's choice. Screening, extraction and risk-of-bias decisions are made by two human reviewers; kappa is computed between the two humans only. If the team has no third member, field 25's third-reviewer clause must be replaced by the consensus wording given in the draft. |
+| 11. Funding | None | User's statement. |
+| 12. Conflicts of interest | None declared | User's statement. |
+| 25. AI use | Disclosed as support only | AI runs and logs searches, de-duplicates, may pre-populate extraction forms; never counts as a reviewer. Draft wording awaits the user's confirmation. |
+| 36. Review status | Ongoing | Changed from "not yet started" so that fields 3, 5 and 36 agree. |
+| Personal data | Not stored in the repository | The fork is public; entered directly in the PROSPERO form. |
+
 ## Open items
 
 1. **Minimal important difference is unset.** No published MID exists for miscarriage or preterm
@@ -86,20 +99,24 @@ pairwise review. The user chose NMA-057.
    `pico.yaml` records `mid: none` with a reason, and conclusions are framed on the absolute scale
    (risk per 1,000 pregnancies) under Core GRADE. **A clinician-set or guideline-panel anchor
    should replace this before Stage 06.** This is a judgement for the user, not for the pipeline.
-2. **PROSPERO registration is pending.** Required before the Stage 02 search in strict mode. A
-   complete draft is in `01_protocol/prospero_registration.md`, written 2026-12-19. The fields only
-   the review team can supply — contact details, start and completion dates, team members, funding,
-   conflicts of interest, country, dissemination plans — are marked and still open. The draft
-   declares at field 5 that scoping searches were run on 2026-12-19 and that no records have been
-   screened, which is what keeps the registration prospective. Record the CRD number in `pico.yaml`
-   under `registration` once it is issued.
+2. **PROSPERO registration is drafted but not submitted.** Required before the Stage 02 search in
+   strict mode. The draft in `01_protocol/prospero_registration.md` is complete except for personal
+   data, which is deliberately not stored in this public repository: named contact, email, address,
+   affiliation, team members' names and country are entered directly in the PROSPERO web form
+   (marked `〔表單直填〕`). Three passages carry defaults the user still has to confirm: field 13
+   (collaborators: none), field 33 (dissemination, including a commitment to share data and code)
+   and the AI-use statement in field 25. The draft declares at field 5 that scoping searches were
+   run on 2026-12-19 and that no records have been screened, which is what keeps the registration
+   prospective. Record the CRD number in `pico.yaml` under `registration` once it is issued.
    `generate_prospero_protocol.py` was run first but expects a different `pico.yaml` field layout
    and produced only an empty skeleton with a garbled review question; its output was not used.
 3. **`SCOPUS_API_KEY` is not set.** Scopus is a required minimum database.
 4. **Network hosts** for Scopus, Cochrane, ClinicalTrials.gov, Unpaywall and Europe PMC are not yet
    allowed in this environment; each will need approval when its step runs.
-5. **Nothing is backed up.** `projects/` and `topic-scans/` are both in `.gitignore`, and this
-   cloud container is wiped when the session ends.
+5. **Only the protocol is backed up.** `projects/` and `topic-scans/` are in `.gitignore`. The
+   `01_protocol/` files, `.ma_meta.json`, `TOPIC.txt` and the OpenEvidence query file were
+   force-added and pushed to `claude/keen-keller-imtaon`; everything else in the project folder
+   exists only in the cloud container, which is wiped when the session ends.
 
 ## Assumptions
 
