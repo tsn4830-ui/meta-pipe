@@ -24,9 +24,44 @@ Minimum required by the pipeline: **PubMed and Scopus**. This review also search
 | ClinicalTrials.gov | API v2 | Completed trials with posted results |
 | WHO ICTRP | Portal export | Reaches Iranian (IRCT) and Chinese (ChiCTR) registries, which matter for this topic |
 
-Backward and forward citation chasing on the six key trials and on the 27 PROSPERO-registered
-pairwise reviews found by the competitor scan: those reviews' reference lists are the most
-efficient route to older levothyroxine trials.
+## Sources beyond the databases
+
+Records found by these routes enter the PRISMA 2020 flow diagram under **"Identification of studies
+via other methods"**, never under the database arm, and are counted separately there.
+
+| Route | Use | Notes |
+|---|---|---|
+| Citation chasing | Backward and forward on the six key trials and on the 27 PROSPERO-registered pairwise reviews found by the competitor scan | Those reviews' reference lists are the most efficient route to older levothyroxine trials |
+| Reference lists of included studies | Screened once the included set is fixed | |
+| OpenEvidence | **Supplementary only** — consulted to surface trials the database searches may have missed | See the rules below |
+
+### OpenEvidence (decided 2026-12-19, at the user's request)
+
+OpenEvidence is an **LLM-based clinical evidence tool, not a bibliographic database**. It is used in
+this review as a supplementary source only. It does **not** count towards the PubMed + Scopus
+minimum and does **not** appear in the database row of the PRISMA flow, because a systematic search
+has to be reproducible: a written query string, run on a named database, on a named date, returning
+a stated number of records that another reviewer can re-run and obtain the same set. OpenEvidence
+returns a synthesised answer with selected citations, so none of that holds.
+
+Rules for its use, all mandatory:
+
+1. **Supplement, never replace.** Every database search in the table above is run in full regardless
+   of what OpenEvidence returns.
+2. **Verify every record before it enters the library.** Each citation it produces must be located in
+   PubMed by PMID or DOI and the title, journal, year and design confirmed against the source record.
+   LLM tools can fabricate or mis-attribute references; an unverifiable citation is discarded and
+   logged, not chased further.
+3. **Cite the trial, never OpenEvidence.** It is a finding aid, not a reference.
+4. **Log it.** Record the date consulted, the questions asked, and the number of additional eligible
+   records it contributed, in `02_search/search_audit.json` notes and in the Methods.
+5. **Disclose it.** Because it runs outside this repository, it is not written to
+   `00_overview/ai_use_log.jsonl` automatically. The entry must be added by hand before
+   `ai_disclosure.py` runs, so the RAISE disclosure is complete.
+
+Expected yield for *this* review is low: the gaps here are older and non-English trials (Iranian,
+Chinese, Italian), which is where OpenEvidence is weakest. CENTRAL, WHO ICTRP (IRCT, ChiCTR) and the
+reference lists of the 27 pairwise reviews remain the higher-yield supplementary routes.
 
 ## Search concepts
 
