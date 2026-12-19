@@ -80,3 +80,11 @@ metadata:
   title: ""                  # full review title, as it will be registered
   research_question: ""      # one sentence, e.g. "In <population>, does <intervention>
                              # compared with <comparator> improve <outcome>?"
+# --- Known network geometry (NMA only; omit for a pairwise review) ---
+# A star network has no closed loops, so inconsistency cannot be tested at all. Declare
+# that here and it is carried into the PROSPERO draft's strategy-for-data-synthesis
+# field, rather than being disclosed later in the manuscript.
+network_shape:
+  geometry: ""               # star | connected with loops | disconnected | unknown
+  head_to_head_trials_expected: ""   # none | few | several
+  note: ""                   # what it means for inconsistency testing and conclusions

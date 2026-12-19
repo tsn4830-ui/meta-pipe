@@ -525,6 +525,21 @@ def study_types(doc: Doc, pico: dict) -> None:
         doc.add("### Excluded study designs", "", *excluded, "")
 
 
+def mid_phrase(value: Any, source: Any, reason: Any) -> str:
+    """How a minimal important difference reads in the document.
+
+    `mid: none` is a decision with a reason behind it, not a value. Printing a bare
+    "none" next to "Minimal important difference" reads on a registration form as a
+    stated threshold, so the reason is carried with it.
+    """
+    if is_empty(value):
+        return ""
+    if str(value).strip().lower() == "none":
+        why = reason if not is_empty(reason) else source
+        return f"none prespecified{f' — {str(why).strip()}' if not is_empty(why) else ''}"
+    return f"{value}{f' ({str(source).strip()})' if not is_empty(source) else ''}"
+
+
 def outcome_lines(records: list[dict], plan: dict[str, dict]) -> list[str]:
     """One block per outcome, with the analysis_plan measure and MID merged in."""
     lines: list[str] = []
@@ -542,24 +557,12 @@ def outcome_lines(records: list[dict], plan: dict[str, dict]) -> list[str]:
         entry = plan.get(name.strip().lower(), {})
         effect = rec.get("effect_measure") or rec.get("unit") or entry.get("measure")
         fields.append(("Effect measure", effect))
-        mid = entry.get("mid")
-        if not is_empty(mid):
-            if str(mid).strip().lower() == "none":
-                reason = entry.get("mid_reason") or entry.get("mid_source")
-                fields.append(
-                    (
-                        "Minimal important difference",
-                        f"none prespecified{f' — {reason}' if not is_empty(reason) else ''}",
-                    )
-                )
-            else:
-                source = entry.get("mid_source")
-                fields.append(
-                    (
-                        "Minimal important difference",
-                        f"{mid}{f' ({source})' if not is_empty(source) else ''}",
-                    )
-                )
+        fields.append(
+            (
+                "Minimal important difference",
+                mid_phrase(entry.get("mid"), entry.get("mid_source"), entry.get("mid_reason")),
+            )
+        )
         detail: list[str] = []
         for label, value in fields:
             if is_empty(value):
@@ -602,12 +605,15 @@ def estimand(doc: Doc, pico: dict) -> None:
         ("Scale of interpretation", est.get("scale_of_interpretation")),
     ]
     mid = est.get("mid")
-    if isinstance(mid, dict) and not is_empty(mid.get("value")):
-        source = mid.get("source")
+    if isinstance(mid, dict):
         rows.append(
             (
                 "Minimal important difference",
-                f"{mid['value']}{f' ({source})' if not is_empty(source) else ''}",
+                mid_phrase(
+                    mid.get("value"),
+                    mid.get("source"),
+                    mid.get("mid_reason") or mid.get("reason") or est.get("mid_reason"),
+                ),
             )
         )
     stated = [f"- {label}: {str(value).strip()}" for label, value in rows if not is_empty(value)]
@@ -726,6 +732,7 @@ def synthesis(doc: Doc, pico: dict) -> None:
         doc.field("Small-study effects", ", ".join(bias))
 
     timepoints(doc, pico)
+    network_shape(doc, pico)
 
     software = text(
         pico, "analysis_plan.software", "statistics.software.primary", default=""
@@ -752,6 +759,36 @@ def synthesis(doc: Doc, pico: dict) -> None:
     sens = bullets(first(pico, "sensitivity_analyses", "data_synthesis.sensitivity_analyses"))
     if sens:
         doc.add("**Sensitivity analyses:**", "", *sens, "")
+
+
+def network_shape(doc: Doc, pico: dict) -> None:
+    """A network's known geometry, reported under section 27.
+
+    A star network has no closed loops, so inconsistency cannot be tested at all. That
+    is a structural limit on what the review can conclude, and PROSPERO is where it is
+    declared rather than disclosed later in the manuscript, so it must survive a
+    regeneration of the draft.
+    """
+    shape = dig(pico, "network_shape")
+    if not isinstance(shape, dict) or is_empty(shape):
+        return
+    geometry = text(pico, "network_shape.geometry", default="")
+    head_to_head = text(pico, "network_shape.head_to_head_trials_expected", default="")
+    note = block(pico, "network_shape.note", default="")
+    doc.add("**Expected network geometry:**", "")
+    if geometry:
+        line = f"- Geometry: {geometry}"
+        if geometry.strip().lower() == "star":
+            line += (
+                " — no closed loops, so statistical inconsistency (node-splitting, "
+                "design-by-treatment interaction) cannot be assessed"
+            )
+        doc.add(line)
+    if head_to_head:
+        doc.add(f"- Head-to-head trials expected: {head_to_head}")
+    doc.add("")
+    if note:
+        doc.add(note, "")
 
 
 def timepoints(doc: Doc, pico: dict) -> None:

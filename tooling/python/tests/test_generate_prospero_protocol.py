@@ -189,6 +189,55 @@ def test_analysis_plan_mid_reaches_the_outcome_blocks(doc):
     assert "none prespecified" in section(doc, 24)
 
 
+def test_network_geometry_is_declared_in_the_synthesis_section(doc):
+    """A star network is a limit on what the review can conclude, declared at registration.
+
+    It must survive regenerating the draft: the whole point of putting it in `pico.yaml`
+    is that it is stated to PROSPERO rather than disclosed later in the manuscript.
+    """
+    body = section(doc, 27)
+    assert "Expected network geometry" in body
+    assert "Geometry: star" in body
+    assert "no closed loops" in body
+    assert "node-splitting" in body
+    assert "Head-to-head trials expected: none" in body
+
+
+def test_pairwise_review_gets_no_geometry_block(pico):
+    """A protocol with no `network_shape` says nothing about network geometry."""
+    pairwise = {k: v for k, v in pico.items() if k != "network_shape"}
+    assert "Expected network geometry" not in section(gpp.build_prospero(pairwise), 27)
+
+
+@pytest.mark.parametrize(
+    ("mid", "source", "reason", "expected"),
+    [
+        ("0.90", "Guideline panel", None, "0.90 (Guideline panel)"),
+        ("0.90", None, None, "0.90"),
+        ("none", None, "no published anchor exists", "none prespecified — no published anchor exists"),
+        ("none", "see decision log", None, "none prespecified — see decision log"),
+        ("none", None, None, "none prespecified"),
+        (None, "ignored", "ignored", ""),
+        ("", None, None, ""),
+    ],
+)
+def test_mid_phrase(mid, source, reason, expected):
+    """`mid: none` is a decision with a reason, never a bare value on the form."""
+    assert gpp.mid_phrase(mid, source, reason) == expected
+
+
+def test_estimand_mid_none_carries_its_reason(pico):
+    """estimand.mid.value "none" printed a bare "none" next to the MID label."""
+    est = dict(pico["estimand"])
+    est["mid"] = {"value": "none", "source": "", "mid_reason": "no published anchor in this population"}
+    body = section(gpp.build_prospero(dict(pico, estimand=est)), 23)
+    assert (
+        "Minimal important difference: none prespecified — "
+        "no published anchor in this population"
+    ) in body
+    assert "Minimal important difference: none\n" not in body
+
+
 def test_effect_modifiers_populate_the_subgroup_section(doc):
     body = section(doc, 28)
     assert "Thyroid peroxidase antibody status" in body

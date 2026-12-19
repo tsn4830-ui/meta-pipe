@@ -96,6 +96,12 @@ certainty:
   nma_conclusions: "minimally contextualised"
   rob_tool: "RoB 2"
   rob_me: true
+network_shape:
+  geometry: "star"
+  head_to_head_trials_expected: "none"
+  note: >-
+    No randomised head-to-head comparison of these interventions exists in this population, so
+    the network is expected to be a star centred on placebo. Inconsistency cannot be tested.
 metadata:
   title: "Levothyroxine for subclinical hypothyroidism in pregnancy: a systematic review and network meta-analysis"
   research_question: "In pregnant women with subclinical hypothyroidism or thyroid autoimmunity, does levothyroxine, compared with placebo or no treatment, reduce preterm birth and pregnancy loss?"
