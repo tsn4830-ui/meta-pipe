@@ -79,6 +79,16 @@ pairwise review. The user chose NMA-057.
 | Analysis type (preliminary) | `nma_candidate` | Four interventions plus a common comparator; confirmation required at Stage 03b because the iodine node may not survive. |
 | OpenEvidence as a source | **Supplementary only** | The user asked to use OpenEvidence to find articles. Accepted as a supplementary source feeding the PRISMA 2020 "other methods" arm, not as a database search: it is an LLM tool, so its output is not a reproducible record set (no query string, no named database, no stated record count another reviewer can re-run). It does not count towards the PubMed + Scopus minimum. Every citation it returns must be verified in PubMed by PMID or DOI before entering the library, because LLM tools can fabricate or mis-attribute references; the trial is cited, never OpenEvidence. Its use, date consulted and the number of additional eligible records it contributed go in the Methods, and the RAISE entry must be added to `00_overview/ai_use_log.jsonl` by hand because it runs outside this repository. Rules written into `search-plan.md` (section "Sources beyond the databases"). Expected yield here is low — the gaps are older and non-English trials, OpenEvidence's weakest ground. |
 
+## 2026-12-19 — Europe PMC added to the search (user)
+
+The user asked to search Europe PMC as well. Added to `search-plan.md` and to field 15 of the
+PROSPERO draft. It overlaps PubMed completely for indexed articles, so its contribution is
+preprints and non-MEDLINE content; the query is restricted to title and abstract because Europe
+PMC searches full text by default. **The pipeline cannot run this search yet**: there is no
+`europepmc_fetch.py` and `search_audit.py` has no `europepmc` source, so both must be added (a
+framework change, not a project change) before Stage 02. The host `www.ebi.ac.uk` also needs
+allowing.
+
 ## 2026-12-19 — PROSPERO registration decisions (user)
 
 | Field | Decision | Note |

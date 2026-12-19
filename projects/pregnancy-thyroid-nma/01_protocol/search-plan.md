@@ -23,6 +23,21 @@ Minimum required by the pipeline: **PubMed and Scopus**. This review also search
 | Cochrane CENTRAL | Cochrane Library | Essential here: CENTRAL indexes older and non-English trials that PubMed misses |
 | ClinicalTrials.gov | API v2 | Completed trials with posted results |
 | WHO ICTRP | Portal export | Reaches Iranian (IRCT) and Chinese (ChiCTR) registries, which matter for this topic |
+| Europe PMC | REST API (`www.ebi.ac.uk/europepmc/webservices/rest/search`), no key needed | **Added 2026-12-19 at the user's request.** See the note below: the pipeline has no search route for it yet |
+
+**Europe PMC.** It contains every PubMed record, so most of what it returns is removed at
+de-duplication. What it adds for this review is preprints (medRxiv, Research Square and others) and
+content outside MEDLINE. Two rules keep it useful rather than noisy:
+
+- The query is restricted to title and abstract (`TITLE_ABS:`). Europe PMC searches full text by
+  default, which would return every paper that mentions these terms in passing and multiply the
+  screening load without adding eligible trials.
+- Preprints are screened like any other report and labelled as not peer-reviewed at extraction.
+
+**Not yet runnable.** The pipeline uses Europe PMC only for full-text retrieval (Stage 04). There is
+no `europepmc_fetch.py`, and `search_audit.py` does not list `europepmc` among its audited sources,
+so a result file would fail the Stage 02 audit. Both need adding before this search can count, and
+the host `www.ebi.ac.uk` is not yet allowed in the cloud environment.
 
 ## Sources beyond the databases
 

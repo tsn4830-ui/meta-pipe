@@ -98,7 +98,7 @@ other, for preventing miscarriage and other adverse pregnancy outcomes?
 ## 15. Searches
 
 **Databases**: MEDLINE via PubMed; Scopus; Embase; Cochrane Central Register of Controlled Trials
-(CENTRAL).
+(CENTRAL); Europe PMC, including the preprint servers it indexes.
 
 **Trial registries**: ClinicalTrials.gov; WHO International Clinical Trials Registry Platform
 (ICTRP), which indexes the Iranian (IRCT) and Chinese (ChiCTR) registries relevant to this topic.
