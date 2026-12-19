@@ -196,7 +196,7 @@ We anticipate perioperative OS estimates will converge toward EFS superiority as
 
 **PROSPERO registration**: https://www.crd.york.ac.uk/prospero/
 
-**Time**: 30 min (use quick-fill template from `ma-topic-intake/scripts/generate_prospero_protocol.py`)
+**Time**: 30 min (draft it with `uv run tooling/python/generate_prospero_protocol.py`, then fill the `[To be completed]` fields it lists)
 
 **Source**: See [Stage 10 Pre-Submission Checklist](../../CLAUDE.md#stage-10-pre-submission-final-checklist)
 

@@ -139,12 +139,25 @@ uv run ../../ma-peer-review/scripts/init_robins_i_assessment.py \
 
 ### Test PROSPERO generation
 
+Offline unit tests (field mapping against the current `pico.yaml` template, placeholders,
+older protocol layouts), from `tooling/python`:
+
 ```bash
-uv run generate_prospero_protocol.py \
-  --pico ../../01_protocol/pico.yaml \
-  --out /tmp/test_prospero.md
-# Expected: Formatted PROSPERO registration document
+uv run pytest -q tests -k generate_prospero_protocol
 ```
+
+The fixture protocol is `tooling/python/tests/fixtures/protocol/pico_template.yaml`, an
+instance of `ma-topic-intake/references/pico-template.yaml`. Run the generator on it from
+the repository root:
+
+```bash
+uv run --project tooling/python tooling/python/generate_prospero_protocol.py \
+  --pico tooling/python/tests/fixtures/protocol/pico_template.yaml \
+  --out /tmp/test_prospero.md
+```
+
+Expected: all 39 PROSPERO sections; every field the protocol answers is filled, and the rest
+are marked `[To be completed]` and listed in a summary at the end of the document.
 
 ### Test topic competitor scan (PROSPERO + INPLASY + OSF + PubMed)
 

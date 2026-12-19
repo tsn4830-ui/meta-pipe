@@ -23,6 +23,7 @@ Turn the raw topic into a formal protocol and a search-ready research question.
 - `01_protocol/decision-log.md`
 - `01_protocol/analysis-type-decision.md` (Stage 1 filled)
 - `01_protocol/competitor-scan/{scan.json,opportunities.csv,report.md}` (Step 0)
+- `01_protocol/prospero_registration.md` (drafted from `pico.yaml`, Step 6)
 
 ## Workflow
 
@@ -82,7 +83,23 @@ Turn the raw topic into a formal protocol and a search-ready research question.
    - Write to `01_protocol/search-plan.md`
 5. Write a concise protocol summary and log assumptions or unresolved items.
    - Write to `01_protocol/decision-log.md`
-6. Ask targeted clarifying questions only if missing data blocks downstream steps.
+6. **Draft the PROSPERO registration** from the finished `pico.yaml`, before the Stage 02 search:
+
+   ```bash
+   uv run tooling/python/generate_prospero_protocol.py \
+       --pico projects/<project-name>/01_protocol/pico.yaml \
+       --out projects/<project-name>/01_protocol/prospero_registration.md
+   ```
+
+   Every field the protocol answers is filled; the rest are marked `[To be completed]` and
+   listed in a summary at the end of the document. Fill those by hand — chiefly the contact
+   block, dates, funding, conflicts, country and dissemination plans, which no protocol file
+   can know. §14 is copied verbatim from `metadata.research_question`, so write that out as
+   one finished sentence in `pico.yaml` rather than letting the generator leave a blank.
+   Record the CRD number in `pico.yaml` under `registration.id` once PROSPERO assigns it.
+   Re-run the command freely to pick up later `pico.yaml` edits; it refuses to overwrite a
+   registration written or finished by hand unless you pass `--force`.
+7. Ask targeted clarifying questions only if missing data blocks downstream steps.
 
 ## Resources
 
@@ -97,7 +114,10 @@ Turn the raw topic into a formal protocol and a search-ready research question.
   flags SR/MA registrations (`is_review`) by title or registration template.
 - `references/competitor-scan-candidates.example.yaml` — candidate file schema (PICO synonyms, setting,
   exclude terms, key trials, manual gates, adjudications).
-- `references/pico-template.yaml` provides a structured PICO scaffold.
+- `references/pico-template.yaml` provides a structured PICO scaffold. It is the schema
+  `generate_prospero_protocol.py` reads: add a field here and map it there in the same change.
+- `../tooling/python/generate_prospero_protocol.py` — PROSPERO registration draft from
+  `pico.yaml` (Step 6).
 - `references/analysis-type-decision-template.md` documents the two-stage NMA vs Pairwise decision.
 
 ## Validation

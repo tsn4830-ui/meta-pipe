@@ -1,0 +1,101 @@
+# A protocol written to the current template, ma-topic-intake/references/pico-template.yaml.
+# Every key below exists in that template, plus population.inclusion_criteria /
+# .exclusion_criteria, which the generator reads when a protocol lists them in pico.yaml
+# rather than only in 01_protocol/eligibility.md. This fixture is what generate_prospero_protocol.py
+# must be able to fill a registration from. Keep the two in step.
+population:
+  description: "Pregnant women with subclinical hypothyroidism or thyroid autoimmunity"
+  age_range: "≥18 years"
+  condition: "Subclinical hypothyroidism in pregnancy (TSH above the trimester-specific reference limit with normal free T4)"
+  inclusion_criteria:
+    - "Singleton pregnancy confirmed before 20 weeks of gestation"
+    - "TSH above the trimester-specific upper reference limit"
+    - "Normal free T4 for gestational age"
+  exclusion_criteria:
+    - "Overt hypothyroidism or known Graves disease"
+    - "Levothyroxine or antithyroid drug use before conception"
+    - "Multiple pregnancy"
+intervention:
+  description: "Levothyroxine started during pregnancy, at any dose"
+comparison:
+  description: "Placebo or no levothyroxine"
+outcomes:
+  primary:
+    - name: "Preterm birth before 37 weeks"
+      type: "binary"
+      unit: "RR with 95% CI"
+  secondary:
+    - name: "Pregnancy loss"
+      type: "binary"
+      unit: "RR with 95% CI"
+    - name: "Offspring IQ at 3-5 years"
+      type: "continuous"
+      unit: "MD with 95% CI"
+setting:
+  timeframe: "2000-2026"
+  geography: "Global"
+study_types:
+  include:
+    - "Randomized controlled trials"
+  exclude:
+    - "Observational studies"
+    - "Trials restricted to overt hypothyroidism"
+analysis_type:
+  preliminary: "nma_candidate"
+  confirmed: "nma"
+  confirmation_stage: "03_screening"
+  rationale: "Levothyroxine, selenium and no treatment are all compared against placebo"
+  single_arm_proportion: "0%"
+  transitivity_plausible: "yes"
+  network_connected: "yes"
+registration:
+  status: "pending"
+  registry: "PROSPERO"
+  id: ""
+  date: ""
+estimand:
+  target_population: "Pregnant women meeting trial eligibility criteria"
+  summary_measure: "RR, marginal"
+  intercurrent_events: "treatment policy"
+  scale_of_interpretation: "absolute risk per 1,000 (baseline risk source: WHO global preterm birth estimates)"
+  mid:
+    value: "0.90"
+    source: "Guideline panel threshold for preterm birth"
+  pre_specified_effect_modifiers:
+    - "Thyroid peroxidase antibody status"
+    - "Gestational age at randomization"
+    - "Baseline TSH"
+analysis_plan:
+  reference: "placebo"
+  outcomes:
+    - name: "preterm birth before 37 weeks"
+      measure: "RR"
+      mid: "0.90"
+      mid_source: "Guideline panel threshold"
+    - name: "pregnancy loss"
+      measure: "RR"
+      mid: "none"
+      mid_reason: "No minimal important difference was prespecified; interpreted against no effect"
+  timepoints:
+    applicable: true
+    windows:
+      - "short:0-13:13"
+      - "mid:13-26:26"
+    rule: "closest"
+    sensitivity_rules:
+      - "earliest"
+    reason: ""
+  harms_outcomes:
+    - "maternal hyperthyroidism"
+    - "serious adverse events"
+  restrictions:
+    - "tpoab_positive_only"
+  software: "R, gemtc 1.0-2, netmeta 3.0-1"
+certainty:
+  framework: "Core GRADE"
+  nma_conclusions: "minimally contextualised"
+  rob_tool: "RoB 2"
+  rob_me: true
+metadata:
+  title: "Levothyroxine for subclinical hypothyroidism in pregnancy: a systematic review and network meta-analysis"
+  research_question: "In pregnant women with subclinical hypothyroidism or thyroid autoimmunity, does levothyroxine, compared with placebo or no treatment, reduce preterm birth and pregnancy loss?"

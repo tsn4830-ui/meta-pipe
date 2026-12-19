@@ -70,3 +70,13 @@ certainty:
   nma_conclusions: "minimally contextualised"  # categories vs the reference, not SUCRA headlines
   rob_tool: ""               # RoB 2 | ROBINS-I V2 | ROBINS-E | QUADAS-3 | QUADAS-C
   rob_me: true               # ROB-ME (or ROB-MEN for NMA) for missing evidence
+# --- Review identity (the PROSPERO review title and review question) ---
+# Appended here, like the blocks above, so the line references other skills make into
+# this template stay valid. Fill both before Stage 02.
+# `research_question` must be ONE finished sentence: generate_prospero_protocol.py copies
+# it verbatim into the registration, and never composes a question by gluing the
+# population/intervention/comparison descriptions together.
+metadata:
+  title: ""                  # full review title, as it will be registered
+  research_question: ""      # one sentence, e.g. "In <population>, does <intervention>
+                             # compared with <comparator> improve <outcome>?"
