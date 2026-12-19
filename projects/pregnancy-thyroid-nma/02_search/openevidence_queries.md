@@ -10,6 +10,34 @@ PMID 或 DOI 查證，核對標題、期刊、年份、設計與族群，通過�
 
 ---
 
+## 執行方式：在自己的電腦上用 openevidence-mcp
+
+OpenEvidence 的查詢**只能在使用者自己的電腦上跑**。使用者裝的是
+[htlin222/openevidence-mcp](https://github.com/htlin222/openevidence-mcp)（非官方），它的登入就是
+瀏覽器裡已登入的 openevidence.com 分頁：本機 MCP server → 本機 relay（`127.0.0.1:8787`）→
+瀏覽器 extension。雲端 session 沒有那個分頁，所以沒有 `oe_*` 工具，也無法發問。
+
+**給在本機執行這份檔案的 agent**（本機 session 沒有先前對話的脈絡，以下是完整指示）：
+
+1. 先呼叫 `oe_health`，確認 relay 已連上（`connected: true`）。沒連上就停下來請使用者檢查
+   extension 與登入狀態，不要改用別的方式取得答案。
+2. A1 到 D1 共十題，**每一題都開新對話**發問：`oe_ask`，帶 `wait_for_completion: true`，
+   **不要帶 `original_article_id`**。題與題之間不可串接，否則前一題的答案會污染後一題；
+   D1 是捏造對照題，尤其必須獨立發問。問句照本檔原文，不要改寫。
+3. 每題記下 `article_id`、發問日期，並把該題的 `citations.bib` 複製到
+   `02_search/round-01/openevidence/<題號>.bib`（例如 `A1.bib`）。
+4. 把每題回傳的引文逐筆填進本檔的「結果回填表」，照它給的原文填，不要先自行修正。
+5. 逐筆到 PubMed 用 PMID 或 DOI 查證（E-utilities 不用金鑰也能查，速率較低），核對標題、
+   期刊、年份、設計與族群，填「查證後」那張表。查不到的標為「無法查證」，不要補猜。
+6. **不要 commit OpenEvidence 的答案內容。** 這個 fork 是公開 repo；`answer.md`、
+   `article.json` 以及任何答案全文都留在本機（`02_search/` 預設就被 git 忽略）。
+   可以 commit 的只有本檔的兩張表（書目資料與查證結果）。D1 的原始回答請使用者自行保存，
+   表裡只記「有無給出引文」與引文本身。
+7. 這一步的 AI 使用要手動補進 `00_overview/ai_use_log.jsonl`：工具名稱、經由非官方 MCP
+   存取、查詢日期、題數。
+
+---
+
 ## A. 逐節點列舉試驗
 
 目的：讓它把每個節點的 RCT 列出來，比對我們資料庫檢索抓到的清單，看有沒有漏。
@@ -111,8 +139,9 @@ PMID 或 DOI 查證，核對標題、期刊、年份、設計與族群，通過�
 另外記錄：
 
 - 查詢日期：
+- 每題的 `article_id`：
 - 每題是否有「查不到來源」或模稜兩可的回答：
-- D1 的原始回答（原文貼上）：
+- D1 是否給出引文（有／無；答案全文留在本機，不進公開 repo）：
 
 ---
 
