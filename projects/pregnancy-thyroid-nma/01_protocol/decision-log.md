@@ -128,15 +128,36 @@ title). No records were downloaded or screened. Field 5 of the PROSPERO draft no
 pilot. A search string cannot be checked without running it, which is why this one was run for a
 count while the Stage 02 retrieval still waits for registration.
 
-**Design filter: open question for the user.** The scope decision of 2026-12-19 is no design
-filter. The pilot shows what that costs: 5,460 PubMed records, against 1,730 with the Cochrane
-sensitivity-maximising trial filter, which also finds all 13 known trials. With two human
-screeners the difference is material. The decision has not been changed; if it is, it must change
-in `search-plan.md` and in the PROSPERO draft before registration.
+**Design filter.** The pilot also counted the string with the Cochrane trial filter. That question
+was put to the user and is settled in the next entry.
 
 **CENTRAL** is written in Cochrane Library Search Manager syntax and has not been run or tested.
 A reviewer has to run it in the browser, because the Cochrane Library's terms bar automated access.
 Its records are imported as `ai_use = restricted`.
+
+## 2026-12-20 — Trial filter added to the PubMed search (user)
+
+Shown the pilot counts (5,460 PubMed records without a design filter, 1,730 with one, all 13 known
+trials in both), the user chose to add the filter. This replaces the scope decision of 2026-12-19
+that no design filter be applied.
+
+- **Filter**: the Cochrane Highly Sensitive Search Strategy for identifying randomized trials in
+  MEDLINE, sensitivity-maximizing version (2008 revision), PubMed format, used term for term. The
+  final string was piloted again: 1,730 hits, no errors or warnings, 13 of 13 known trials.
+- **Why**: two people screen every record by hand, and the filter removes about two thirds of the
+  PubMed records.
+- **Cost**: a trial whose PubMed record has no trial publication type and none of the filter's
+  words in its title or abstract is missed there. CENTRAL, the trial registries and citation
+  chasing remain as routes to it.
+- **CENTRAL**: unchanged. It holds trial records only.
+- **Europe PMC**: its string now ends in `NOT SRC:MED`. This follows from the user's decision and
+  was not asked for separately. Europe PMC contains every PubMed record, so an unrestricted search
+  would have returned the records the filter removed and undone the decision. The user's reason
+  for adding Europe PMC, preprints and other content outside MEDLINE, is kept in full.
+- **Scopus and Embase**: their strings are not written. They need a matching limit when they are,
+  or the same records return through them.
+- Changed in `search-plan.md` (scope table, PubMed and Europe PMC strings) and in field 15 of the
+  PROSPERO draft.
 
 ## 2026-12-19 — PROSPERO registration decisions (user)
 

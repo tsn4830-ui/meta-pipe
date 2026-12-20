@@ -9,7 +9,7 @@ Project: pregnancy-thyroid-nma · Written 2026-12-19 · Scope decisions confirme
 | Date range | **No limit** | Early trials (Negro 2006 onward) carry most of the selenium evidence and a large share of the levothyroxine evidence. A date floor would thin the network. |
 | Language | **No limit** | The field has Iranian, Chinese and Italian trials. An English-only limit would drop a material share of the evidence. Reports that cannot be translated or read are recorded as awaiting classification, not dropped silently. |
 | Publication status | Published and unpublished | Registry records with posted results are eligible; abstracts without extractable data go to awaiting classification. |
-| Study design filter | **None applied in the search string** | Design filters miss trials. Design is decided at screening, not by the search. |
+| Study design filter | **PubMed: Cochrane sensitivity-maximising trial filter** (changed by the user 2026-12-20; before that, none) | The pilot counted 5,460 PubMed records without a filter and 1,730 with it; both sets hold all 13 known trials. Two people screen every record by hand, so the user chose the filter. CENTRAL holds trial records only and needs none. Europe PMC is limited to records outside MEDLINE, so the records the filter removes do not come back through it. The Scopus and Embase strings need a matching limit when they are written. |
 
 ## Databases
 
@@ -23,12 +23,15 @@ Minimum required by the pipeline: **PubMed and Scopus**. This review also search
 | Cochrane CENTRAL | Cochrane Library, searched in the browser by a reviewer; the RIS export is loaded with `import_export.py` | Essential here: CENTRAL indexes older and non-English trials that PubMed misses. String written 2026-12-20, not yet run (see Search strings) |
 | ClinicalTrials.gov | API v2 | Completed trials with posted results |
 | WHO ICTRP | Portal export | Reaches Iranian (IRCT) and Chinese (ChiCTR) registries, which matter for this topic |
-| Europe PMC | `europepmc_fetch.py` (REST API at `www.ebi.ac.uk`), no key needed | **Added 2026-12-19 at the user's request.** Supplements PubMed with preprints; see the note below |
+| Europe PMC | `europepmc_fetch.py` (REST API at `www.ebi.ac.uk`), no key needed | **Added 2026-12-19 at the user's request.** Searched for records outside MEDLINE, mainly preprints; see the note below |
 
-**Europe PMC.** It contains every PubMed record, so most of what it returns is removed at
-de-duplication. What it adds for this review is preprints (medRxiv, Research Square and others) and
-content outside MEDLINE. Two rules keep it useful rather than noisy:
+**Europe PMC.** It contains every PubMed record. What it adds for this review is preprints (medRxiv,
+Research Square and others) and other content outside MEDLINE. Three rules keep it useful rather
+than noisy:
 
+- The search excludes MEDLINE records (`NOT SRC:MED`, added 2026-12-20). MEDLINE is searched through
+  PubMed with the trial filter. Without this limit, Europe PMC would return the records that filter
+  removed, and the screening load would be back where it started.
 - The query is restricted to title and abstract (`TITLE_ABS:`). Europe PMC searches full text by
   default, which would return every paper that mentions these terms in passing and multiply the
   screening load without adding eligible trials.
@@ -118,35 +121,36 @@ for condition and pregnancy alone, which is the right order of magnitude to expe
 
 The exact strings for three of the databases. Each one is the three concept blocks above, block for
 block: the same 13 MeSH headings and 38 free-text terms (Europe PMC writes two of them out as
-singular and plural), with no design, date or language limit. At Stage 02
+singular and plural), with no date or language limit. PubMed adds a trial filter. At Stage 02
 they are copied into `02_search/round-01/queries.txt`; `build_queries.py` cannot produce them for
 this project (see the decision log, 2026-12-20). The Scopus and Embase strings are not written yet.
 
 ### PubMed
 
-Written and piloted 2026-12-20. Goes under `[pubmed]`.
+Written and piloted 2026-12-20. Goes under `[pubmed]`. The first three lines are the concept blocks.
+The fourth is the Cochrane Highly Sensitive Search Strategy for identifying randomized trials in
+MEDLINE, sensitivity-maximizing version (2008 revision), PubMed format, term for term.
 
 ```text
 ("Hypothyroidism"[Mesh] OR "Thyroiditis, Autoimmune"[Mesh] OR "Autoantibodies"[Mesh] OR "Iodide Peroxidase"[Mesh] OR "subclinical hypothyroidism"[tiab] OR hypothyroxinemia[tiab] OR hypothyroxinaemia[tiab] OR "thyroid autoimmunity"[tiab] OR "autoimmune thyroid disease"[tiab] OR "thyroid peroxidase antibod*"[tiab] OR TPOAb[tiab] OR "anti-TPO"[tiab] OR "antithyroid antibod*"[tiab] OR "thyroid dysfunction"[tiab] OR "maternal thyroid"[tiab] OR euthyroid[tiab])
 AND ("Thyroxine"[Mesh] OR "Selenium"[Mesh] OR "Iodine"[Mesh] OR "Dietary Supplements"[Mesh] OR levothyroxine[tiab] OR thyroxine[tiab] OR "L-thyroxine"[tiab] OR LT4[tiab] OR "thyroid hormone"[tiab] OR selenium[tiab] OR selenomethionine[tiab] OR "sodium selenite"[tiab] OR iodine[tiab] OR "potassium iodide"[tiab] OR supplementation[tiab])
 AND ("Pregnancy"[Mesh] OR "Pregnancy Complications"[Mesh] OR "Abortion, Spontaneous"[Mesh] OR "Premature Birth"[Mesh] OR "Preconception Care"[Mesh] OR pregnan*[tiab] OR gestation*[tiab] OR maternal[tiab] OR preconception[tiab] OR periconception[tiab] OR "before conception"[tiab] OR antenatal[tiab] OR obstetric[tiab] OR miscarriage[tiab] OR "spontaneous abortion"[tiab] OR "pregnancy loss"[tiab] OR "recurrent miscarriage"[tiab] OR "preterm birth"[tiab] OR "live birth"[tiab] OR postpartum[tiab])
+AND ((randomized controlled trial[pt] OR controlled clinical trial[pt] OR randomized[tiab] OR placebo[tiab] OR drug therapy[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab]) NOT (animals[mh] NOT humans[mh]))
 ```
 
 Pilot on 2026-12-20. Counts only: no records were downloaded or screened.
 
 | Check | Result |
 |---|---|
-| Hits | 5,460 |
-| Errors or warnings from PubMed | None. All 13 MeSH headings and both truncated phrases were accepted as written |
+| Hits | 1,730 |
+| Errors or warnings from PubMed | None. All 13 MeSH headings, both truncated phrases and every filter term were accepted as written |
 | Known trials found | 13 of 13: the six key trials in `TOPIC.txt`, plus Negro 2006, Negro 2007, Negro 2010, Lazarus 2012, Nazarpour 2017, Nazarpour 2018 and Mao 2016 (PMIDs confirmed by title) |
-| For comparison: the same string with the Cochrane sensitivity-maximising trial filter | 1,730 hits; 13 of 13 known trials |
+| The three concept blocks without the filter | 5,460 hits; 13 of 13 known trials |
 
 The known trials are well indexed, so finding all of them shows the string is not broken. It does
-not show the string finds every trial.
-
-The last row is a comparison, not a change. The scope decision at the top of this plan stands: no
-design filter. If the reviewers prefer the smaller set, change it here and in the PROSPERO draft
-before registration.
+not show the string finds every trial. A trial whose record has no trial publication type and none
+of the filter's words in its title or abstract is missed in PubMed; CENTRAL, the trial registries
+and citation chasing are the routes that can still find it.
 
 ### Cochrane CENTRAL
 
@@ -170,7 +174,8 @@ Enter these ten lines in Advanced Search, Search Manager, one line each:
 #10  #3 AND #6 AND #9
 ```
 
-Differences from the PubMed string, all syntax:
+It has no trial filter: CENTRAL holds trial records only. Other differences from the PubMed string
+are syntax:
 
 - `[mh ...]` is a MeSH heading with its narrower headings, as `[Mesh]` is in PubMed.
 - `:ti,ab,kw` searches title, abstract and keywords.
@@ -205,9 +210,10 @@ Drafted 2026-12-20. **Not yet run.** Goes under `[europepmc]`.
 (TITLE_ABS:"subclinical hypothyroidism" OR TITLE_ABS:hypothyroxinemia OR TITLE_ABS:hypothyroxinaemia OR TITLE_ABS:"thyroid autoimmunity" OR TITLE_ABS:"autoimmune thyroid disease" OR TITLE_ABS:"thyroid peroxidase antibody" OR TITLE_ABS:"thyroid peroxidase antibodies" OR TITLE_ABS:TPOAb OR TITLE_ABS:"anti-TPO" OR TITLE_ABS:"antithyroid antibody" OR TITLE_ABS:"antithyroid antibodies" OR TITLE_ABS:"thyroid dysfunction" OR TITLE_ABS:"maternal thyroid" OR TITLE_ABS:euthyroid OR KW:"Hypothyroidism" OR KW:"Thyroiditis, Autoimmune" OR KW:"Autoantibodies" OR KW:"Iodide Peroxidase")
 AND (TITLE_ABS:levothyroxine OR TITLE_ABS:thyroxine OR TITLE_ABS:"L-thyroxine" OR TITLE_ABS:LT4 OR TITLE_ABS:"thyroid hormone" OR TITLE_ABS:selenium OR TITLE_ABS:selenomethionine OR TITLE_ABS:"sodium selenite" OR TITLE_ABS:iodine OR TITLE_ABS:"potassium iodide" OR TITLE_ABS:supplementation OR KW:"Thyroxine" OR KW:"Selenium" OR KW:"Iodine" OR KW:"Dietary Supplements")
 AND (TITLE_ABS:pregnan* OR TITLE_ABS:gestation* OR TITLE_ABS:maternal OR TITLE_ABS:preconception OR TITLE_ABS:periconception OR TITLE_ABS:"before conception" OR TITLE_ABS:antenatal OR TITLE_ABS:obstetric OR TITLE_ABS:miscarriage OR TITLE_ABS:"spontaneous abortion" OR TITLE_ABS:"pregnancy loss" OR TITLE_ABS:"recurrent miscarriage" OR TITLE_ABS:"preterm birth" OR TITLE_ABS:"live birth" OR TITLE_ABS:postpartum OR KW:"Pregnancy" OR KW:"Pregnancy Complications" OR KW:"Abortion, Spontaneous" OR KW:"Premature Birth" OR KW:"Preconception Care")
+NOT SRC:MED
 ```
 
-Differences from the PubMed strategy, all forced by Europe PMC:
+Differences from the PubMed strategy:
 
 - `thyroid peroxidase antibod*` and `antithyroid antibod*` are written out as singular and plural,
   because Europe PMC returns nothing for a wildcard inside a phrase.
@@ -216,9 +222,14 @@ Differences from the PubMed strategy, all forced by Europe PMC:
 - `abortion, spontaneous` as free text becomes `"spontaneous abortion"`; the MeSH heading keeps its
   inverted form.
 - Synonym expansion stays off, so the string runs as written.
+- `NOT SRC:MED` leaves out MEDLINE records, which PubMed covers. There is no trial filter: the
+  Cochrane filter is validated for MEDLINE only. What is left is expected to be small (in the
+  2026-12-19 probe about one record in ten was outside MEDLINE); the count is recorded when the
+  search runs.
 
 The fetcher's query check passes this string with no warnings. Each construct in it (a wildcard on a
-fielded word, a hyphenated phrase, a MeSH heading with a comma) was confirmed on an unrelated topic.
+fielded word, a hyphenated phrase, a MeSH heading with a comma, the MEDLINE exclusion) was confirmed
+on an unrelated topic; there the excluded and the kept records added up to the unrestricted count.
 The string itself has not been sent to Europe PMC; its hit count is recorded when Stage 02 runs.
 
 ## Record keeping

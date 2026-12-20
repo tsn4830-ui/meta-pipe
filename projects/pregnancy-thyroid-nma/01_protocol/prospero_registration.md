@@ -100,7 +100,7 @@ other, for preventing miscarriage and other adverse pregnancy outcomes?
 ## 15. Searches
 
 **Databases**: MEDLINE via PubMed; Scopus; Embase; Cochrane Central Register of Controlled Trials
-(CENTRAL); Europe PMC, including the preprint servers it indexes.
+(CENTRAL); Europe PMC, for records outside MEDLINE, including the preprint servers it indexes.
 
 **Trial registries**: ClinicalTrials.gov; WHO International Clinical Trials Registry Platform
 (ICTRP), which indexes the Iranian (IRCT) and Chinese (ChiCTR) registries relevant to this topic.
@@ -133,7 +133,10 @@ peroxidase antibodies, TPOAb;
 potassium iodide;
 (3) pregnancy: pregnancy, gestation, preconception, antenatal, miscarriage, spontaneous abortion,
 preterm birth, postpartum.
-No study design filter is applied to the search; design is assessed at screening.
+In MEDLINE (PubMed) the Cochrane Highly Sensitive Search Strategy for identifying randomized trials,
+sensitivity-maximizing version (2008 revision), is added to the three blocks. CENTRAL contains
+trial records only and is searched without a filter. Europe PMC is searched for records outside
+MEDLINE, without a filter. Study design is assessed at screening for every record.
 
 The full strategy for each database, with the date run and the number of records retrieved, will be
 reported in the review's supplementary material.
