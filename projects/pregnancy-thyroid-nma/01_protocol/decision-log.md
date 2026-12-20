@@ -97,6 +97,25 @@ observed from here. A shortened title/abstract query returned 561 hits. Because 
 Europe PMC before registration, field 5 of the PROSPERO draft now names Europe PMC among the
 scoping searches; no records were screened.
 
+## 2026-12-20 — Europe PMC search route built
+
+The user approved writing the search script. `europepmc_fetch.py` now exists and `search_audit.py`,
+`db_counts.py`, `search_report.py`, `run_multi_db_search.py` (`--europepmc`) and `build_queries.py`
+know the source, so the statement above that the pipeline cannot run this search no longer holds.
+A live end-to-end test used an unrelated topic (teplizumab in type 1 diabetes: 224 records counted,
+224 exported, audit status `complete`), so no further search of this review's question was run.
+The scoping count of 2026-12-19 remains the only contact with Europe PMC on this topic.
+
+The Europe PMC search string is drafted in `search-plan.md` and passes the script's query check. It
+has not been run. `build_queries.py` cannot produce it: this project's `pico.yaml` describes the
+PICO in sentences, and the builder turns those sentences into search phrases for every database.
+The strings for all databases therefore come from the concept blocks in `search-plan.md`.
+
+De-duplication changed with this work: `multi_db_dedupe.py` now matches records on DOI and PMID
+together. Before, a record with a DOI in one database and only a PMID in another was counted twice.
+In a 400-record comparison of PubMed and Europe PMC copies of the same articles, 2 (0.5%) were
+affected.
+
 ## 2026-12-19 — PROSPERO registration decisions (user)
 
 | Field | Decision | Note |
@@ -129,8 +148,9 @@ scoping searches; no records were screened.
    `generate_prospero_protocol.py` was run first but expects a different `pico.yaml` field layout
    and produced only an empty skeleton with a garbled review question; its output was not used.
 3. **`SCOPUS_API_KEY` is not set.** Scopus is a required minimum database.
-4. **Network hosts** for Scopus, Cochrane, ClinicalTrials.gov, Unpaywall and Europe PMC are not yet
-   allowed in this environment; each will need approval when its step runs.
+4. **Network hosts** for Scopus, Cochrane, ClinicalTrials.gov and Unpaywall are not yet allowed in
+   this environment; each will need approval when its step runs. Europe PMC's hosts were allowed
+   on 2026-12-19.
 5. **Only the protocol is backed up.** `projects/` and `topic-scans/` are in `.gitignore`. The
    `01_protocol/` files, `.ma_meta.json`, `TOPIC.txt` and the OpenEvidence query file were
    force-added and pushed to `claude/keen-keller-imtaon`; everything else in the project folder

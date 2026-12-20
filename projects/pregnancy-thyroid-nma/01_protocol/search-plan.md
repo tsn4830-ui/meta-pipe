@@ -23,7 +23,7 @@ Minimum required by the pipeline: **PubMed and Scopus**. This review also search
 | Cochrane CENTRAL | Cochrane Library | Essential here: CENTRAL indexes older and non-English trials that PubMed misses |
 | ClinicalTrials.gov | API v2 | Completed trials with posted results |
 | WHO ICTRP | Portal export | Reaches Iranian (IRCT) and Chinese (ChiCTR) registries, which matter for this topic |
-| Europe PMC | REST API (`www.ebi.ac.uk/europepmc/webservices/rest/search`), no key needed | **Added 2026-12-19 at the user's request.** See the note below: the pipeline has no search route for it yet |
+| Europe PMC | `europepmc_fetch.py` (REST API at `www.ebi.ac.uk`), no key needed | **Added 2026-12-19 at the user's request.** Supplements PubMed with preprints; see the note below |
 
 **Europe PMC.** It contains every PubMed record, so most of what it returns is removed at
 de-duplication. What it adds for this review is preprints (medRxiv, Research Square and others) and
@@ -34,9 +34,35 @@ content outside MEDLINE. Two rules keep it useful rather than noisy:
   screening load without adding eligible trials.
 - Preprints are screened like any other report and labelled as not peer-reviewed at extraction.
 
-**Not yet runnable.** The pipeline uses Europe PMC only for full-text retrieval (Stage 04). There is
-no `europepmc_fetch.py`, and `search_audit.py` does not list `europepmc` among its audited sources,
-so a result file would fail the Stage 02 audit. Both need adding before this search can count.
+**Runnable since 2026-12-20.** `ma-search-bibliography/scripts/europepmc_fetch.py` runs this search
+and writes the log the Stage 02 audit checks; `run_multi_db_search.py --europepmc` runs it with the
+other databases. It refuses a query Europe PMC would misread without an error (an unbalanced quote
+or bracket, a wildcard inside a quoted phrase), and the search counts only when its log says
+`complete: true`. The script was tested against the live API on an unrelated topic, so writing it
+added no search of this review's question.
+
+**Europe PMC search string** (drafted 2026-12-20, **not yet run**; goes under `[europepmc]` in
+`02_search/round-01/queries.txt`). It is the three concept blocks below in Europe PMC syntax:
+
+```text
+(TITLE_ABS:"subclinical hypothyroidism" OR TITLE_ABS:hypothyroxinemia OR TITLE_ABS:hypothyroxinaemia OR TITLE_ABS:"thyroid autoimmunity" OR TITLE_ABS:"autoimmune thyroid disease" OR TITLE_ABS:"thyroid peroxidase antibody" OR TITLE_ABS:"thyroid peroxidase antibodies" OR TITLE_ABS:TPOAb OR TITLE_ABS:"anti-TPO" OR TITLE_ABS:"antithyroid antibody" OR TITLE_ABS:"antithyroid antibodies" OR TITLE_ABS:"thyroid dysfunction" OR TITLE_ABS:"maternal thyroid" OR TITLE_ABS:euthyroid OR KW:"Hypothyroidism" OR KW:"Thyroiditis, Autoimmune" OR KW:"Autoantibodies" OR KW:"Iodide Peroxidase")
+AND (TITLE_ABS:levothyroxine OR TITLE_ABS:thyroxine OR TITLE_ABS:"L-thyroxine" OR TITLE_ABS:LT4 OR TITLE_ABS:"thyroid hormone" OR TITLE_ABS:selenium OR TITLE_ABS:selenomethionine OR TITLE_ABS:"sodium selenite" OR TITLE_ABS:iodine OR TITLE_ABS:"potassium iodide" OR TITLE_ABS:supplementation OR KW:"Thyroxine" OR KW:"Selenium" OR KW:"Iodine" OR KW:"Dietary Supplements")
+AND (TITLE_ABS:pregnan* OR TITLE_ABS:gestation* OR TITLE_ABS:maternal OR TITLE_ABS:preconception OR TITLE_ABS:periconception OR TITLE_ABS:"before conception" OR TITLE_ABS:antenatal OR TITLE_ABS:obstetric OR TITLE_ABS:miscarriage OR TITLE_ABS:"spontaneous abortion" OR TITLE_ABS:"pregnancy loss" OR TITLE_ABS:"recurrent miscarriage" OR TITLE_ABS:"preterm birth" OR TITLE_ABS:"live birth" OR TITLE_ABS:postpartum OR KW:"Pregnancy" OR KW:"Pregnancy Complications" OR KW:"Abortion, Spontaneous" OR KW:"Premature Birth" OR KW:"Preconception Care")
+```
+
+Differences from the PubMed strategy, all forced by Europe PMC:
+
+- `thyroid peroxidase antibod*` and `antithyroid antibod*` are written out as singular and plural,
+  because Europe PMC returns nothing for a wildcard inside a phrase.
+- MeSH headings use `KW:` (keywords and MeSH). Preprints carry no MeSH, so the free-text terms are
+  what finds them.
+- `abortion, spontaneous` as free text becomes `"spontaneous abortion"`; the MeSH heading keeps its
+  inverted form.
+- Synonym expansion stays off, so the string runs as written.
+
+The fetcher's query check passes this string with no warnings. Each construct in it (a wildcard on a
+fielded word, a hyphenated phrase, a MeSH heading with a comma) was confirmed on an unrelated topic.
+The string itself has not been sent to Europe PMC; its hit count is recorded when Stage 02 runs.
 
 The hosts `www.ebi.ac.uk` (API) and `europepmc.org` (website) were allowed in the cloud environment
 on 2026-12-19. A connectivity probe that day, using a shortened title/abstract query, returned 561
@@ -128,5 +154,6 @@ that no network meta-analysis exists.
 
 - `SCOPUS_API_KEY` is not set. Scopus is a required minimum, so this must be resolved first.
 - The network policy currently allows `eutils.ncbi.nlm.nih.gov` for PubMed, plus the three registry
-  hosts. Scopus (`api.elsevier.com`), Unpaywall, Europe PMC, ClinicalTrials.gov and the Cochrane
-  Library will each need to be allowed when their step runs.
+  hosts, plus `www.ebi.ac.uk` and `europepmc.org` for Europe PMC. Scopus (`api.elsevier.com`),
+  Unpaywall, ClinicalTrials.gov and the Cochrane Library will each need to be allowed when their
+  step runs.
