@@ -116,6 +116,28 @@ together. Before, a record with a DOI in one database and only a PMID in another
 In a 400-record comparison of PubMed and Europe PMC copies of the same articles, 2 (0.5%) were
 affected.
 
+## 2026-12-20 — PubMed and CENTRAL search strings written (user)
+
+The user asked for the PubMed and Cochrane strings. Both are in `search-plan.md` under "Search
+strings", next to the Europe PMC string, and carry the same 13 MeSH headings and 38 free-text terms
+as the concept blocks.
+
+**PubMed** was piloted the same day through E-utilities, counts only: 5,460 hits, no errors or
+warnings, and all 13 known trials found (the six key trials plus seven others, PMIDs confirmed by
+title). No records were downloaded or screened. Field 5 of the PROSPERO draft now declares this
+pilot. A search string cannot be checked without running it, which is why this one was run for a
+count while the Stage 02 retrieval still waits for registration.
+
+**Design filter: open question for the user.** The scope decision of 2026-12-19 is no design
+filter. The pilot shows what that costs: 5,460 PubMed records, against 1,730 with the Cochrane
+sensitivity-maximising trial filter, which also finds all 13 known trials. With two human
+screeners the difference is material. The decision has not been changed; if it is, it must change
+in `search-plan.md` and in the PROSPERO draft before registration.
+
+**CENTRAL** is written in Cochrane Library Search Manager syntax and has not been run or tested.
+A reviewer has to run it in the browser, because the Cochrane Library's terms bar automated access.
+Its records are imported as `ai_use = restricted`.
+
 ## 2026-12-19 — PROSPERO registration decisions (user)
 
 | Field | Decision | Note |

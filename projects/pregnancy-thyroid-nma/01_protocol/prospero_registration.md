@@ -35,7 +35,9 @@ Leave blank. The review is conducted and reported in English only.
 
 - Preliminary searches: **Yes** (scoping searches of PubMed, Europe PMC and three protocol
   registries, 2026-12-19, to confirm that no network meta-analysis exists and to estimate the
-  number of trials per intervention; no records were screened against eligibility criteria)
+  number of trials per intervention; and a pilot of the PubMed search string, 2026-12-20, by hit
+  count and by checking that it finds 13 known trials; no records were screened against eligibility
+  criteria)
 - Piloting of the study selection process: No
 - Formal screening of search results against eligibility criteria: No
 - Data extraction: No
