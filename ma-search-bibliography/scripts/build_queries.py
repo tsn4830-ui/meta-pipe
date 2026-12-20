@@ -185,6 +185,35 @@ def build_cochrane_group(terms: List[str]) -> str:
     return group_terms_raw(terms, fmt)
 
 
+def europepmc_quote(term: str) -> str:
+    """Quote anything that is not a single plain word, so Lucene does not read a
+    hyphen or a slash inside the term as an operator."""
+    term = term.strip()
+    if term.startswith('"') and term.endswith('"'):
+        return term
+    return term if re.fullmatch(r"[A-Za-z0-9*]+", term) else f'"{term}"'
+
+
+def build_europepmc_group(terms: List[str]) -> str:
+    """Europe PMC: strip PubMed tags, map [ti] to TITLE:, MeSH descriptors to KW:
+    (keywords and MeSH), publication types to PUB_TYPE:, everything else to
+    TITLE_ABS:. Europe PMC searches full text unless a term names a field, so
+    every term gets one."""
+
+    def fmt(term: str) -> str:
+        bare, tag = split_field_tag(term)
+        field = {"ti": "TITLE", "mesh": "KW", "pt": "PUB_TYPE"}.get(tag, "TITLE_ABS")
+        return f"{field}:{europepmc_quote(bare)}"
+
+    return group_terms_raw(terms, fmt)
+
+
+def europepmc_phrase_wildcards(terms: List[str]) -> List[str]:
+    """Terms Europe PMC cannot run: it matches nothing for a wildcard inside a phrase."""
+    quoted = [europepmc_quote(split_field_tag(term)[0]) for term in terms]
+    return [term for term in quoted if term.startswith('"') and "*" in term]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Build database queries from pico.yaml"
@@ -261,6 +290,19 @@ def main() -> None:
         ]
     )
 
+    europepmc = join_parts(
+        [
+            build_europepmc_group(population),
+            build_europepmc_group(intervention),
+            build_europepmc_group(comparison),
+            build_europepmc_group(outcomes),
+        ]
+    )
+    europepmc_notes = [
+        f"# Europe PMC matches nothing for a wildcard inside a phrase; spell out the variants of {term}"
+        for term in europepmc_phrase_wildcards(population + intervention + comparison + outcomes)
+    ]
+
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
@@ -277,6 +319,10 @@ def main() -> None:
         "",
         "[cochrane]",
         cochrane or "",
+        "",
+        "[europepmc]",
+        *europepmc_notes,
+        europepmc or "",
         "",
         "# Review and refine queries per database syntax before running searches.",
     ]

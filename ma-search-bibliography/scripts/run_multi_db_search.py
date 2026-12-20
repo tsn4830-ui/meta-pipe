@@ -64,6 +64,9 @@ def main() -> None:
                              "instead of the public API. Requires COCHRANE_LIBRARY_URL in .env.")
     parser.add_argument("--cochrane-abstracts", action="store_true",
                         help="With --cochrane-erm: visit each review page to extract abstracts.")
+    parser.add_argument("--europepmc", action="store_true",
+                        help="Also search Europe PMC (no key needed) with the [europepmc] query: "
+                             "adds preprints and records outside MEDLINE")
     parser.add_argument("--skip-zotero", action="store_true")
     parser.add_argument("--zotero-collection-key", default=None)
     parser.add_argument("--zotero-library-type", default=None)
@@ -77,7 +80,8 @@ def main() -> None:
 
     root = Path(args.root).resolve()
     round_dir = root / "02_search" / args.round
-    existing = ("results.bib", "scopus.bib", "embase.bib", "cochrane.bib", "dedupe.bib", "search_audit.json")
+    existing = ("results.bib", "scopus.bib", "embase.bib", "cochrane.bib", "europepmc.bib", "dedupe.bib",
+                "search_audit.json")
     if any((round_dir / name).exists() for name in existing):
         raise SystemExit(f"Search outputs already exist for {args.round}; preserve the round and use a new round for updates")
     for source in args.manual_source:
@@ -181,6 +185,27 @@ def main() -> None:
         run(cmd)
         bibs.append(cochrane_bib)
         sources.append("cochrane")
+
+    if args.europepmc:
+        europepmc_bib = round_dir / "europepmc.bib"
+        run(
+            [
+                sys.executable,
+                str(Path(__file__).resolve().parent / "europepmc_fetch.py"),
+                "--query",
+                read_query(queries_path, "europepmc"),
+                "--note",
+                f"{args.round};source=europepmc",
+                "--out-json",
+                str(round_dir / "europepmc.json"),
+                "--out-bib",
+                str(europepmc_bib),
+                "--out-log",
+                str(round_dir / "europepmc.log"),
+            ]
+        )
+        bibs.append(europepmc_bib)
+        sources.append("europepmc")
 
     if not args.skip_zotero:
         collection_key = args.zotero_collection_key or os.getenv("ZOTERO_COLLECTION_KEY")

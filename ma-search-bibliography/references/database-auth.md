@@ -12,6 +12,10 @@ Embase:
 PubMed:
 - `api_key` query parameter.
 
+Europe PMC:
+- No key and no login. `europepmc_fetch.py` posts to the public REST API at `www.ebi.ac.uk`.
+- In a session with a network allowlist, allow `www.ebi.ac.uk`.
+
 Cochrane ReviewDB (public API):
 - OAuth2 Bearer token or Basic auth.
 

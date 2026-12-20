@@ -97,15 +97,36 @@ def main() -> None:
 
     deduped: Dict[str, Dict[str, str]] = {}
     collisions = 0
+    # A DOI or a PMID names one article. Matching on the first one present misses a
+    # record that carries a DOI in one database and only a PMID in another. A record
+    # with both identifiers can also show that two records already kept apart, one
+    # known by its DOI and one by its PMID, are the same article.
+    key_of: Dict[Tuple[str, str], str] = {}
+    cross_identifier_matches = 0
 
     for entry in all_entries:
         doi = norm_doi(entry.get("doi", ""))
         pmid = entry.get("pmid", "").strip()
         title = norm_title(entry.get("title", ""))
+        identifiers = [ident for ident in (("doi", doi), ("pmid", pmid)) if ident[1]]
 
         key = doi or pmid or title
         if not key:
             key = entry.get("ID")
+        known = list(dict.fromkeys(key_of[ident] for ident in identifiers if ident in key_of))
+        if known:
+            if known[0] != key:
+                cross_identifier_matches += 1
+            key = known[0]
+            for other in known[1:]:
+                bridged = deduped.pop(other)
+                collisions += 1
+                cross_identifier_matches += 1
+                if rank(bridged) > rank(deduped[key]):
+                    deduped[key] = bridged
+                for ident, stored in key_of.items():
+                    if stored == other:
+                        key_of[ident] = key
 
         if key in deduped:
             collisions += 1
@@ -113,6 +134,8 @@ def main() -> None:
                 deduped[key] = entry
         else:
             deduped[key] = entry
+        for ident in identifiers:
+            key_of[ident] = key
 
     title_matches, ambiguous = match_by_title(deduped)
     collisions += title_matches
@@ -139,6 +162,7 @@ def main() -> None:
             f"deduped_records: {len(out_db.entries)}",
             f"collisions: {collisions}",
             f"title_only_matches: {title_matches}",
+            f"cross_identifier_matches: {cross_identifier_matches}",
             f"ai_restricted_records: {sum(ai_restricted(e) for e in deduped.values())}",
         ]
     )

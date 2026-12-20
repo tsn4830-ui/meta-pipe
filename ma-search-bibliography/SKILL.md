@@ -44,7 +44,7 @@ Run reproducible database searches, capture the search strategy, and produce ver
      records fetched so far, `scopus.log` with `complete: False`, `error` and `next_start` are written and
      the script exits non-zero; rerun later or with a smaller `--count`.
 4. Use `uv tool` for any one-off CLI utilities (do not install them globally).
-5. **Always search PubMed + Scopus as the mandatory minimum** (the pipeline minimum). Optionally extend to Embase and Cochrane if defined in the protocol.
+5. **Always search PubMed + Scopus as the mandatory minimum** (the pipeline minimum). Optionally extend to Embase, Cochrane and Europe PMC if defined in the protocol.
 6. Export results to `.bib` and record the run date, database, and query hash in `log.md`.
    - Use `scripts/pubmed_fetch.py` (L54-103: build_bib_entry function)
    - Write to `02_search/round-01/results.bib`
@@ -63,6 +63,50 @@ Run reproducible database searches, capture the search strategy, and produce ver
 - Set an email and API key, respect rate limits, and use history for batch retrieval.
 - See `references/pubmed-eutils.md` for a compact tutorial and API notes.
 - Read API keys from `.env` in the project root.
+
+## Europe PMC (optional, no API key)
+
+Europe PMC holds every PubMed record plus preprints (medRxiv, Research Square and others), PMC-only
+articles and Agricola. It supplements PubMed and does not replace Scopus in the mandatory minimum: most of
+what it returns is removed at de-duplication, and what is left is mainly preprints.
+
+```bash
+uv run --project tooling/python ma-search-bibliography/scripts/europepmc_fetch.py \
+  --query 'TITLE_ABS:"subclinical hypothyroidism" AND TITLE_ABS:pregnancy' \
+  --out-json projects/<name>/02_search/round-01/europepmc.json \
+  --out-bib  projects/<name>/02_search/round-01/europepmc.bib \
+  --out-log  projects/<name>/02_search/round-01/europepmc.log
+```
+
+Or pass `--europepmc` to `run_multi_db_search.py`: it runs the `[europepmc]` section of `queries.txt` and
+audits, merges and counts the result with the other databases.
+
+Write the query in Europe PMC syntax. `build_queries.py` writes a `[europepmc]` section with every term
+restricted to a field (`[ti]` becomes `TITLE:`, a MeSH term `KW:`, `[pt]` `PUB_TYPE:`, anything else
+`TITLE_ABS:`); review it before running. Europe PMC answers these mistakes with a normal-looking result
+and no error (checked against API 6.9 on 2026-12-20):
+
+| In the query | Europe PMC returns | `europepmc_fetch.py` |
+| --- | --- | --- |
+| Unbalanced quote or bracket | Thousands of unrelated hits | Refuses to send it |
+| Wildcard inside a phrase (`"thyroid antibod*"`) | No hits | Refuses: spell the variants out with `OR` |
+| Unknown field name (`NOTAFIELD:term`) | No hits | Warns (its field list is a snapshot) |
+| No field on any term | A full-text search | Warns: use `TITLE_ABS:` unless full text is intended |
+
+- **Preprints are not peer reviewed.** Each record carries `europepmc_source` (`MED` PubMed, `PMC`, `PPR`
+  preprint, `AGR` Agricola) and, for a preprint with a published version, `preprint_of`. A preprint and its
+  journal article have different DOIs, so both reach screening. Decide in the protocol whether preprints
+  are eligible.
+- MeSH synonym expansion is off, so the search runs as written; `--synonym` turns it on.
+- The log says `complete: true` only when every record Europe PMC counted arrived exactly once. A page
+  that still fails after its retries, a hit count that moves during retrieval, or `--max-records` gives
+  `complete: false`: the records fetched so far are kept, the script exits non-zero and the search audit
+  fails. Rerun it.
+- Records come with abstracts, which `enrich_abstracts.py` keeps (`abstract_source = bibtex`).
+- Records are not marked `ai_use`. EMBL-EBI's [terms of use](https://www.ebi.ac.uk/about/terms-of-use/)
+  (read 2026-12-20) add no restriction beyond the data owner's and say that a resource may have terms of
+  its own. Europe PMC's own copyright page was not read when this was written. Check it, and the preprint
+  servers' licences, before an AI step.
 
 ## Manually Searched Databases (CINAHL, CENTRAL)
 
@@ -164,6 +208,7 @@ face value. `--with 'bibtexparser<2' --with requests` also works but pins versio
 - `scripts/cochrane_fetch.py` fetches Cochrane ReviewDB API results (reviews, not CENTRAL; public API; requires OAuth token or Basic auth).
 - `scripts/cochrane_erm_fetch.py` fetches Cochrane Library results via institutional proxy using ego-browser automation. Requires `COCHRANE_LIBRARY_URL` in `.env`. No API key needed — access is IP-authenticated through your institution's proxy. Produces the same JSON/BibTeX/log outputs as `cochrane_fetch.py`, so it's a drop-in replacement. Use `--include-abstracts` to visit each review page and extract abstracts for screening.
 - `scripts/import_export.py` imports hand-exported CINAHL / CENTRAL files (`.bib`, `.ris`) into a round.
+- `scripts/europepmc_fetch.py` fetches Europe PMC REST API records, preprints included (public, no API key; refuses queries Europe PMC would misread without an error).
 - `scripts/ctgov_fetch.py` fetches ClinicalTrials.gov API v2 records (public, no API key; usable as a credential-free second source for the PRISMA ≥2-source requirement).
 - `scripts/bib_subset_by_ids.py` extracts a BibTeX subset from CSV record IDs.
 - `scripts/zotero_fetch.py` fetches records from a Zotero collection.

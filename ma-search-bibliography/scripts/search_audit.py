@@ -59,6 +59,7 @@ SOURCES = {
     "embase": ("embase.log", "embase.bib", "https://api.elsevier.com/content/embase/article"),
     "cochrane": ("cochrane.log", "cochrane.bib", "https://api.cochrane.org/reviews"),
     "ctgov": ("ctgov_log.txt", "ctgov.bib", "https://clinicaltrials.gov/api/v2/studies"),
+    "europepmc": ("europepmc.log", "europepmc.bib", "https://www.ebi.ac.uk/europepmc/webservices/rest/searchPOST"),
     "zotero": ("zotero.log", "zotero.bib", "https://api.zotero.org"),
     "cinahl": ("cinahl.log", "cinahl.bib", "https://research.ebsco.com (manual export)"),
     "central": ("central.log", "central.bib", "https://www.cochranelibrary.com/central (manual export)"),

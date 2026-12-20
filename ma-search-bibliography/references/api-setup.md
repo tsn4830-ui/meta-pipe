@@ -21,6 +21,7 @@ PUBMED_API_KEY=your_key   # https://www.ncbi.nlm.nih.gov/account/
 | **PubMed**          | https://www.ncbi.nlm.nih.gov/account/ | Free, 10 req/sec with key        |
 | **Scopus + Embase** | https://dev.elsevier.com/             | Same key for both                |
 | **Cochrane**        | N/A                                   | No public API, use manual export |
+| **Europe PMC**      | N/A                                   | No key needed                    |
 | **Zotero**          | https://www.zotero.org/settings/keys  | Free                             |
 | **Unpaywall**       | N/A                                   | Just needs email                 |
 
@@ -165,6 +166,13 @@ curl -H "Zotero-API-Key: YOUR_KEY" \
 <summary><strong>Cochrane</strong></summary>
 
 No public API for CENTRAL. Export by hand from the Cochrane Library website and load the file with `import_export.py`; read the AI-use terms first ([Manually Searched Databases](../SKILL.md#manually-searched-databases-cinahl-central)).
+
+</details>
+
+<details>
+<summary><strong>Europe PMC</strong></summary>
+
+No key and no account. `europepmc_fetch.py` uses the public REST API at `www.ebi.ac.uk`; a session with a network allowlist must allow that host. See [Europe PMC](../SKILL.md#europe-pmc-optional-no-api-key).
 
 </details>
 
